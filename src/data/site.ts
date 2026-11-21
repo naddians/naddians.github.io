@@ -197,8 +197,8 @@ export const BEYOND_SERIES = [
   // Обложка — карт с проводкой, выбор заказчицы 2026-10-28. Кадр вертикальный,
   // карт у нижнего края: 100% поднимает его из-под подписи.
   { slug: 't4', title: 'T4 Series Serbia', cover: 'beyond/300-t4.jpg', focus: '50% 100%' },
-  { slug: 'rotax-mini', title: 'Rotax Mini' },
-  { slug: 'rotax-micro', title: 'Rotax Micro' },
+  { slug: 'rotax-mini', title: 'SSKS Rotax Mini' },
+  { slug: 'rotax-micro', title: 'SSKS Rotax Micro' },
   { slug: 'drift', title: 'Serbian Drift Championship' },
 ] as const;
 
