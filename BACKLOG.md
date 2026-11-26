@@ -495,7 +495,7 @@ Pages падает раз в год на десять минут. Настоящ
 
 ## Сделано
 
-**F1_P106. Beyond F1 → More Series (английская версия).** Сделано 2026-11-26.
+**F1_P106. Beyond F1 → More Series.** Сделано 2026-11-26.
 Заказчице не нравилось название второго раздела; условие — не длиннее
 «Beyond F1» или на пару символов. Смысл — «другие серии». Из трёх вариантов
 на картинке (`design/beyond-name/names-phone.png`: More Series, Other Races,
@@ -503,8 +503,11 @@ Series) выбран More Series. Поменяно в меню, в заголо�
 главной, в заголовке страницы /beyond/, во вкладке и превью ссылки.
 Подпись «Other racing series and championships» и адрес /beyond/ прежние.
 В Umami раздел по-прежнему «Beyond F1», чтобы не обнулять статистику.
-DE «Neben F1» и SR «Van F1» не тронуты: предложены «Mehr Serien» и
-«Druge serije», ответа пока нет.
+Там же DE «Neben F1» / «Abseits der Formel 1» → «Mehr Serien», SR «Van F1» /
+«Van Formule 1» → «Druge serije» (выбор заказчицы из трёх вариантов на
+язык, `design/beyond-name/names-de-phone.png`, `names-sr-phone.png`).
+В SR подпись под заголовком («Druge trkačke serije i šampionati») повторяет
+«druge serije» — заказчице сказано, оставлено как есть.
 
 **F1_P105. Formula 1 — один раздел, как Beyond F1.** Сделано 2026-11-23.
 Заказчица хочет раздел «Static & Details» (машины с выставок, детали — для

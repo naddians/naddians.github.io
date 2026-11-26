@@ -7,7 +7,7 @@
     "track": "Na stazi",
     "people": "Ljudi",
     "atmosphere": "Staza i atmosfera",
-    "beyond": "Van F1",
+    "beyond": "Druge serije",
     "about": "O meni",
     "contact": "Kontakt",
     "license": "Korišćenje slika",
@@ -35,7 +35,7 @@
       "short": "Široki kadrovi staze"
     },
     "beyond": {
-      "title": "Van Formule 1",
+      "title": "Druge serije",
       "description": "Druge trkačke serije i šampionati",
       "short": "Druge trkačke serije"
     }
@@ -203,7 +203,7 @@
       "description": "Trkački vikendi Formule 1: bolidi u pokretu, vozači i timovi izbliza i široki kadrovi staze."
     },
     "beyond": {
-      "title": "Van Formule 1 — Nadia Stelmashuk",
+      "title": "Druge serije — Nadia Stelmashuk",
       "description": "Motosport van Formule 1: druge trkačke serije i šampionati, snimljeni uz samu stazu."
     },
     "about": {
