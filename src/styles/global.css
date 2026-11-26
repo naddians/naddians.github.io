@@ -439,7 +439,16 @@ h3 {
    SectionHero.astro) — обе обрезки считаются от одной точки и дают ту же
    видимую часть кадра, что дала бы одна. */
 .hero__image--section {
-  object-position: 50% 50%;
+  object-position: var(--hero-pos, 50% 50%);
+}
+
+/* Телефон: у шапки может быть свой, увеличенный кадр (HEADERS.phone в
+   src/data/site.ts) — тогда и дорезает браузер его по своей точке. Граница та
+   же, что у первого диапазона в SectionHero.astro. */
+@media (max-width: 700px) {
+  .hero__image--section {
+    object-position: var(--hero-pos-phone, var(--hero-pos, 50% 50%));
+  }
 }
 
 /* Название раздела — тем же кеглем, что и заголовок обычной страницы:

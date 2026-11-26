@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<style>
+:root{--bg:#0a0a0b;--fg:#ededed;--muted:#b9b9bf;--inactive:#8a8a8e;--accent:#ff1e00;
+--font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e7e2;font-family:var(--font);padding:36px 40px;color:#111;width:1900px}
+h1{font-size:26px;margin:0 0 6px}.sub{font-size:15px;color:#555;margin:0 0 26px;max-width:1500px}
+.row{display:grid;grid-template-columns:375px 1440px;gap:30px;margin-bottom:34px;align-items:start}
+.lab{grid-column:1/3;font-size:19px;font-weight:600;margin-bottom:-18px}.lab small{font-weight:400;color:#7a2a00;font-size:14px;margin-left:10px}
+.dev{background:var(--bg);color:var(--fg);overflow:hidden;box-shadow:0 0 0 6px #1b1b1d;border-radius:10px}
+.hdr{padding:8px 20px 6px;border-bottom:1px solid #151517}
+.r1{display:flex;align-items:center;height:44px;justify-content:space-between}
+.name{font-weight:600;font-size:17px}.lang{font-size:13px;color:var(--inactive)}
+.nav{display:flex;justify-content:space-between;height:44px;align-items:center;font-size:14px;color:var(--inactive)}
+.nav .on{color:var(--fg);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.desk .hdr{display:flex;align-items:center;height:59px;padding:0 48px;gap:24px}
+.desk .nav{gap:16px;justify-content:flex-end;flex:1;height:auto}
+.hero{position:relative;background-size:cover}
+.scrim{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,10,11,0) 45%,rgba(10,10,11,.8))}
+.hin{position:absolute;left:20px;bottom:20px}.desk .hin{left:48px;bottom:34px}
+.t{font-size:30px;font-weight:600}.desk .t{font-size:44px}
+.s{font-size:15px;color:var(--fg);opacity:.9}.desk .s{font-size:17px}
+</style></head><body>
+<h1>Кадр в шапку Formula 1</h1>
+<p class="sub">Второй лист: ещё кадры из Портретов и Атмосферы. Слева телефон 375px, справа ноутбук 1440px. Первая строка — как сейчас.</p>
+<div id="g"></div>
+<script>
+const P='../../src/photos/';
+const V=[
+['Сейчас: Williams на пит-лейне (atmosphere/050)','тот же кадр в шапке Contact','atmosphere/050-circuit.jpg','50% 50%','50% 60%'],
+['F. Боксы Aston Martin (people/060)','1600 px','people/060-people.jpg','45% 50%','50% 45%'],
+['G. Пилот Williams в толпе (people/080)','1600 px','people/080-people.jpg','35% 50%','50% 35%'],
+['H. Трибуны и трасса Спа (atmosphere/060)','вертикальный, 1280 px','atmosphere/060-circuit.jpg','50% 55%','50% 62%'],
+['I. Ferrari на прямой (atmosphere/080)','вертикальный, 1280 px','atmosphere/080-circuit.jpg','50% 70%','50% 78%'],
+['J. Механики Ferrari у колеса (people/160)','вертикальный, 1281 px','people/160-people.jpg','50% 60%','50% 62%'],
+['K. Шампанское на подиуме (people/120)','вертикальный, 1280 px','people/120-people.jpg','50% 50%','50% 45%'],
+];
+const hd=(desk)=>desk?`<div class="hdr"><span class="name">Nadia Stelmashuk</span><div class="nav"><span class="on">Formula 1</span><span>Beyond F1</span><span>Contact</span></div><span class="lang">EN / DE / SR</span></div>`
+:`<div class="hdr"><div class="r1"><span class="name">Nadia Stelmashuk</span><span class="lang">EN / DE / SR</span></div><div class="nav"><span class="on">Formula 1</span><span>Beyond F1</span><span>Contact</span></div></div>`;
+const hero=(f,pos,h)=>`<div class="hero" style="height:${h}px;background-image:url(${P}${f});background-position:${pos}"><div class="scrim"></div><div class="hin"><div class="t">Formula 1</div><div class="s">On track, people and the circuit</div></div></div>`;
+document.getElementById('g').innerHTML=V.map(([l,n,f,pm,pd])=>`<div class="row"><div class="lab">${l}<small>${n}</small></div>
+<div class="dev">${hd(false)}${hero(f,pm,412)}</div><div class="dev desk">${hd(true)}${hero(f,pd,460)}</div></div>`).join('');
+</script></body></html>

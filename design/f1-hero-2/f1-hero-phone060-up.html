@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<style>
+:root{--bg:#0a0a0b;--fg:#ededed;--muted:#b9b9bf;--inactive:#8a8a8e;--accent:#ff1e00;
+--font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e7e2;font-family:var(--font);padding:36px 40px;color:#111;width:1750px}
+h1{font-size:26px;margin:0 0 6px}.sub{font-size:15px;color:#555;margin:0 0 26px;max-width:1500px}
+.row{display:grid;grid-template-columns:375px 1440px;gap:30px;margin-bottom:34px;align-items:start}
+.lab{grid-column:1/3;font-size:19px;font-weight:600;margin-bottom:-18px}.lab small{font-weight:400;color:#7a2a00;font-size:14px;margin-left:10px}
+.dev{background:var(--bg);color:var(--fg);overflow:hidden;box-shadow:0 0 0 6px #1b1b1d;border-radius:10px}
+.hdr{padding:8px 20px 6px;border-bottom:1px solid #151517}
+.r1{display:flex;align-items:center;height:44px;justify-content:space-between}
+.name{font-weight:600;font-size:17px}.lang{font-size:13px;color:var(--inactive)}
+.nav{display:flex;justify-content:space-between;height:44px;align-items:center;font-size:14px;color:var(--inactive)}
+.nav .on{color:var(--fg);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.desk .hdr{display:flex;align-items:center;height:59px;padding:0 48px;gap:24px}
+.desk .nav{gap:16px;justify-content:flex-end;flex:1;height:auto}
+.hero{position:relative;background-size:cover;background-color:#0a0a0b;background-repeat:no-repeat}
+.scrim{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,10,11,0) 45%,rgba(10,10,11,.8))}
+.hin{position:absolute;left:20px;bottom:20px}.desk .hin{left:48px;bottom:34px}
+.t{font-size:30px;font-weight:600}.desk .t{font-size:44px}
+.s{font-size:15px;color:var(--fg);opacity:.9}.desk .s{font-size:17px}
+</style></head><body>
+<h1>Шапка Formula 1 на телефоне: болиды выше</h1>
+<p class="sub">Телефон 375px. На ноутбуке остаётся вариант 2 (86%). Первым — вариант D, как он был.</p>
+<div id="g" style="display:flex;gap:30px;flex-wrap:wrap"></div>
+<script>
+const P='../../src/photos/';const f='track/060-on-track.jpg';
+const V=[['D, как было','1.25x','82% 100%','нижний край кадра'],['D1. Чуть выше, крупнее','1.35x','80% 100%','без тёмной полосы, McLaren у края'],['D2. Выше, снизу тёмный фон','1.25x','82% 115%','фото приподнято на ~8%'],['D3. Ещё выше','1.25x','82% 130%','фото приподнято на ~15%']];
+const hd='<div class="hdr"><div class="r1"><span class="name">Nadia Stelmashuk</span><span class="lang">EN / DE / SR</span></div><div class="nav"><span class="on">Formula 1</span><span>More Series</span><span>Contact</span></div></div>';
+document.getElementById('g').innerHTML=V.map(([l,z,pos,n])=>{const st=z==='1x'?'background-size:cover;background-position:50% 74%':'background-size:'+(375*parseFloat(z))+'px auto;background-position:'+pos;
+return '<div><div class="lab" style="margin:0 0 10px">'+l+' ('+z+')<br><small style="margin:0">'+n+'</small></div><div class="dev" style="width:375px">'+hd+'<div class="hero" style="height:412px;background-image:url('+P+f+');'+st+'"><div class="scrim"></div><div class="hin"><div class="t">Formula 1</div><div class="s">Every side of a race weekend</div></div></div></div></div>'}).join('');
+</script></body></html>

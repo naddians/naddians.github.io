@@ -28,11 +28,13 @@ interface Props {
   focus?: string;
   /** Пропорции рамки, в которой замерен `focus`. По умолчанию карточка на главной. */
   focusIn?: number;
+  /** Свой кадр для телефона: увеличение и видимая часть (HEADERS.phone в site.ts). */
+  phone?: { zoom: number; focus: string };
   title: string;
   description: string;
 }
 
-const { image, focus, focusIn = CARD_ASPECT, title, description } = Astro.props;
+const { image, focus, focusIn = CARD_ASPECT, phone, title, description } = Astro.props;
 
 /** Высота полосы из `.hero--section`: min(110vw, 460px). */
 const STRIP_HEIGHT = 460;
@@ -77,11 +79,18 @@ const position = focusFor(image, HERO_ASPECT, focus, focusIn);
  * полоса шире кадра — уходит верх и низ, уже — уходят бока, а если пропорция
  * кадра попадает внутрь диапазона, в нём кадр нужен целиком и резать нечего.
  */
-const crops = RANGES.map((range) => {
+const crops = RANGES.map((range, i) => {
   const widest = stripAspect(range.from);
   const narrowest = range.to === Infinity ? Infinity : stripAspect(range.to);
   const aspect = Math.min(Math.max(photoAspect, widest), narrowest);
-  const width = Math.min(image.width, Math.max(...range.widths));
+  // Телефонный диапазон — первый. Если у шапки свой кадр для телефона, режем
+  // его увеличенным (третье число в position, src/utils/imageService.ts) и не
+  // крупнее, чем после увеличения осталось точек в файле: растягивать кадр
+  // при сборке — только мылить и раздувать вес.
+  const zoomed = i === 0 && phone ? phone : undefined;
+  const available = Math.floor(image.width / (zoomed?.zoom ?? 1));
+  const width = Math.min(available, Math.max(...range.widths));
+  const widths = [...range.widths.filter((w) => w < width), width];
 
   return {
     media: range.to === Infinity ? undefined : `(max-width: ${range.to}px)`,
@@ -90,9 +99,9 @@ const crops = RANGES.map((range) => {
       src: image,
       width,
       height: Math.round(width / aspect),
-      widths: range.widths,
+      widths,
       fit: 'cover' as const,
-      position,
+      position: zoomed ? `${zoomed.focus} ${zoomed.zoom}` : position,
     },
   };
 });
@@ -174,7 +183,7 @@ const heroLd = {
       fetchpriority="high"
       decoding="async"
       class="hero__image hero__image--section"
-      style={`object-position: ${position}`}
+      style={`--hero-pos: ${position}${phone ? `; --hero-pos-phone: ${phone.focus}` : ''}`}
     />
   </picture>
   <div class="hero__scrim"></div>
