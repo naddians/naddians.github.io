@@ -7,7 +7,7 @@
     "track": "On-Track",
     "people": "People",
     "atmosphere": "Circuit & Atmosphere",
-    "beyond": "Beyond F1",
+    "beyond": "More Series",
     "about": "About",
     "contact": "Contact",
     "license": "Image use",
@@ -35,7 +35,7 @@
       "short": "Wide views of the circuit"
     },
     "beyond": {
-      "title": "Beyond Formula 1",
+      "title": "More Series",
       "description": "Other racing series and championships",
       "short": "Other racing series"
     }
@@ -198,7 +198,7 @@
       "description": "Formula 1 race weekends: cars in motion, drivers and teams up close, and wide views of the circuit."
     },
     "beyond": {
-      "title": "Beyond Formula 1 — Nadia Stelmashuk",
+      "title": "More Series — Nadia Stelmashuk",
       "description": "Motorsport beyond Formula 1: other racing series and championships, shot trackside by Nadia Stelmashuk."
     },
     "about": {
