@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<style>
+:root{--bg:#0a0a0b;--fg:#ededed;--muted:#b9b9bf;--inactive:#8a8a8e;--line:#1e1e21;--accent:#ff1e00;
+--font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e7e2;font-family:var(--font);padding:36px 40px;color:#111;width:2200px}
+h1{font-size:26px;margin:0 0 6px}.sub{font-size:15px;color:#555;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(5,375px);gap:40px 50px;justify-content:center}
+.card h2{font-size:19px;margin:0 0 4px}
+.card .how{font-size:13.5px;color:#444;margin:0 0 12px;min-height:76px;line-height:1.4}
+.card .note{font-size:13px;color:#7a2a00;margin:10px 0 0;line-height:1.4}
+.phone{width:375px;height:812px;background:var(--bg);color:var(--fg);border-radius:28px;overflow:hidden;position:relative;
+ box-shadow:0 0 0 8px #1b1b1d,0 12px 30px rgba(0,0,0,.25);font-size:14px;line-height:1.5}
+.hdr{height:103px;padding:8px 20px 6px;background:#0a0a0b;border-bottom:1px solid #151517}
+.r1{display:flex;align-items:center;height:44px;justify-content:space-between}
+.name{font-weight:600;font-size:17px}
+.lang{font-size:13px;color:var(--inactive);display:flex;gap:9px}.lang b{color:var(--fg);font-weight:400}
+.nav{display:flex;justify-content:space-between;height:44px;align-items:center;font-size:14px;color:var(--inactive)}
+.hero{position:relative;height:620px;background:url(../../src/photos/hero.jpg) 62% center/cover}
+.scrim{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,10,11,0) 30%,rgba(10,10,11,.85) 72%,#0a0a0b)}
+.hin{position:absolute;left:20px;right:20px;bottom:22px}
+.hin .t{font-size:30px;font-weight:600;line-height:1.15}
+.hin .s{font-size:16px;margin:8px 0 6px}
+.hin .g{font-size:13px;color:var(--muted)}
+.hin .a{font-size:14.5px;margin-top:10px}.u{text-decoration:underline;text-underline-offset:3px}
+.new{outline:2px solid var(--accent);outline-offset:3px}
+.lbl{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--inactive)}
+.pad{padding:0 20px}
+.tile{position:relative;border-radius:2px;background-size:cover;background-position:center}
+.tile span{position:absolute;left:10px;bottom:8px;font-size:14px;text-shadow:0 1px 3px #000}
+.st{background:repeating-linear-gradient(135deg,#1c1c1f 0 10px,#232327 10px 20px)}
+.fold{position:absolute;left:0;right:0;top:811px;border-top:2px dashed var(--accent)}
+.toc{display:flex;gap:18px;font-size:13.5px;color:var(--muted);margin-top:14px;padding-top:12px;border-top:1px solid #2a2a2e}
+</style></head><body>
+<h1>Вторая точка входа в Static &amp; Details: пять вариантов</h1>
+<p class="sub">Первый экран главной на телефоне 375×812 (у вариантов D и E — второй экран). Сама полка Static &amp; Details остаётся третьей, как вы выбрали; новое обведено красным.</p>
+<div class="grid" id="g"></div>
+<script>
+const P='../../src/photos/';
+const hdr=`<div class="hdr"><div class="r1"><span class="name">Nadia Stelmashuk</span><span class="lang"><b>EN</b><span>SR</span><span>DE</span></span></div><div class="nav"><span>On-Track</span><span>People</span><span>Circuit</span><span>Beyond F1</span><span>Contact</span></div></div>`;
+const hero=(extraTop='',extraBottom='',h=709)=>`<div class="hero" style="height:${h}px"><div class="scrim"></div><div class="hin">
+<div class="t">Nadia Stelmashuk</div><div class="s">Capturing emotion</div><div class="g">Motorsport photographer · Belgrade &amp; worldwide</div>
+<div class="a">I bring a point of view to a weekend, not just a checklist. <span class="u">About me</span>.</div>${extraTop}</div></div>${extraBottom}`;
+const V=[
+{t:'A. Оглавление полок внизу героя',
+ how:'Последней строкой героя стоят три слова: Formula 1 · Beyond F1 · Static & Details. Нажатие прокручивает главную к своей полке.',
+ note:'Бренды потом станут четвёртым словом. Строка помещается на 375px, на 360px уже впритык.',
+ body:hdr+hero(`<div class="toc new"><span>Formula 1</span><span>Beyond F1</span><span style="color:var(--fg)">Static &amp; Details ↓</span></div>`)},
+{t:'B. Фраза-ссылка в тексте героя',
+ how:'Под строкой «About me» ещё одна строка тем же шрифтом: «Also off the track: cars at shows and details →». Ведёт на страницу раздела.',
+ note:'Бренды потом добавятся в ту же фразу: «…shows, details and brands».',
+ body:hdr+hero(`<div class="a new" style="color:var(--muted)">Also off the track: <span class="u" style="color:var(--fg)">cars at shows and details</span> →</div>`)},
+{t:'C. Узкая плитка сразу под героем',
+ how:'Герой чуть ниже, а под ним во всю ширину плитка высотой 90px: кадр со стенда и подпись «Static & Details →». Её видно без прокрутки.',
+ note:'Бренды потом встанут второй такой плиткой рядом, на половину ширины каждая.',
+ body:hdr+hero('',`<div class="pad" style="padding-top:12px"><div class="tile st new" style="height:72px"><span>Static &amp; Details →</span></div></div>`,615)},
+{t:'D. Static второй полкой (2-й экран)',
+ how:'Полки идут так: Formula 1 → Static & Details → Beyond F1. Static оказывается на втором экране, сразу после трёх плиток F1.',
+ note:'Это отход от варианта 1: полка уже не третья. Бренды потом встанут после неё.',
+ body:`${hdr}<div class="pad" style="padding-top:18px"><div class="lbl">Formula 1</div>
+ <div class="tile" style="height:180px;margin-top:10px;background-image:url(${P}track/010-on-track.jpg)"><span>On-Track Action</span></div>
+ <div style="display:flex;gap:8px;margin-top:8px"><div class="tile" style="flex:1;height:150px;background-image:url(${P}people/010-people.jpg)"><span>People</span></div><div class="tile" style="flex:1;height:150px;background-image:url(${P}atmosphere/010-circuit.jpg)"><span>Circuit</span></div></div>
+ <div class="new" style="margin-top:26px"><div class="lbl" style="color:var(--fg)">Static &amp; Details</div>
+ <div style="display:flex;gap:8px;margin-top:10px"><div class="tile st" style="flex:1;height:150px"></div><div class="tile st" style="flex:1;height:150px"></div></div></div>
+ <div class="lbl" style="margin-top:26px">Beyond F1</div></div>`},
+{t:'E. Ярлычок у заголовка Formula 1',
+ how:'Справа от заголовка первой полки маленькая ссылка «Static & Details ↓». Её видно, как только начинаешь листать, и она прокручивает к полке Static.',
+ note:'Бренды потом встанут вторым ярлычком: «Static ↓ · Brands ↓».',
+ body:`${hdr}<div class="hero" style="height:230px"><div class="scrim"></div><div class="hin"><div class="a" style="color:var(--muted)">…конец героя…</div></div></div>
+ <div class="pad" style="padding-top:18px"><div style="display:flex;justify-content:space-between;align-items:center"><div class="lbl">Formula 1</div><div class="new" style="font-size:12.5px;color:var(--fg);padding:0 4px">Static &amp; Details ↓</div></div>
+ <div class="tile" style="height:180px;margin-top:10px;background-image:url(${P}track/010-on-track.jpg)"><span>On-Track Action</span></div>
+ <div style="display:flex;gap:8px;margin-top:8px"><div class="tile" style="flex:1;height:150px;background-image:url(${P}people/010-people.jpg)"><span>People</span></div><div class="tile" style="flex:1;height:150px;background-image:url(${P}atmosphere/010-circuit.jpg)"><span>Circuit</span></div></div></div>`},
+];
+document.getElementById('g').innerHTML=V.map(v=>`<div class="card"><h2>${v.t}</h2><p class="how">${v.how}</p><div class="phone">${v.body}</div><p class="note">${v.note}</p></div>`).join('');
+</script></body></html>

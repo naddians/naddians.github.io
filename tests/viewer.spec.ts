@@ -79,7 +79,7 @@ test('beyond: листается весь раздел, а не одна сер�
 });
 
 test('закрывается крестиком, Esc и щелчком мимо кадра', async ({ page }) => {
-  await page.goto('/people/');
+  await page.goto('/formula1/');
 
   await page.locator('a.shot').first().click();
   await page.locator('.viewer__close').click();
@@ -107,7 +107,7 @@ test('после закрытия кадр в ленте не остаётся �
   // Фокус возвращался на кадр всегда, и вокруг него оставалась рамка —
   // на телефоне тоже, где клавиатуры нет (замечено заказчицей). Теперь фокус
   // возвращается только тем, кто правил просмотрщиком с клавиатуры.
-  await page.goto('/people/');
+  await page.goto('/formula1/');
   await page.locator('a.shot').first().click();
   await page.locator('.viewer__close').click();
 
@@ -118,7 +118,7 @@ test('после закрытия кадр в ленте не остаётся �
 });
 
 test('стрелки на клавиатуре листают', async ({ page }) => {
-  await page.goto('/people/');
+  await page.goto('/formula1/');
   const total = await page.locator('a.shot').count();
 
   await page.locator('a.shot').first().click();
@@ -130,20 +130,22 @@ test('стрелки на клавиатуре листают', async ({ page })
 
 test('на телефоне «назад» закрывает просмотрщик, а не уводит со страницы', async ({ page }) => {
   await page.setViewportSize(PHONE);
-  await page.goto('/people/');
+  await page.goto('/formula1/');
 
   await page.locator('a.shot').nth(2).click();
   await expect(page.locator(viewer)).toBeVisible();
 
   await page.goBack();
   await expect(page.locator(viewer)).toBeHidden();
-  // Остались на той же странице раздела — это и проверяем.
-  await expect(page).toHaveURL(/\/people\/$/);
+  // Остались на той же странице раздела — это и проверяем. Якорь группы
+  // в адресе допустим: Formula 1 разложен по группам (F1_P105), и адрес сам
+  // показывает группу, до которой долистали, как в Beyond.
+  await expect(page).toHaveURL(/\/formula1\/(#[\w-]+)?$/);
 });
 
 test('закрыл — «назад» снова уводит со страницы, а не открывает просмотрщик', async ({ page }) => {
   await page.goto('/');
-  await page.goto('/people/');
+  await page.goto('/formula1/');
 
   await page.locator('a.shot').first().click();
   await page.keyboard.press('Escape');
@@ -155,7 +157,7 @@ test('закрыл — «назад» снова уводит со страни�
 });
 
 test('ссылка с номером кадра открывает его сразу', async ({ page }) => {
-  await page.goto('/people/#photo-4');
+  await page.goto('/formula1/#photo-4');
   const total = await page.locator('a.shot').count();
 
   await expect(page.locator(viewer)).toBeVisible();
@@ -164,7 +166,7 @@ test('ссылка с номером кадра открывает его сра
   // И закрытие отсюда возвращает в ленту, а не уводит с сайта.
   await page.keyboard.press('Escape');
   await expect(page.locator(viewer)).toBeHidden();
-  await expect(page).toHaveURL(/\/people\/$/);
+  await expect(page).toHaveURL(/\/formula1\/$/);
 });
 
 /**
@@ -181,7 +183,7 @@ for (const [where, size] of [
 ] as const) {
   test(`people: каждый кадр ${where} виден целиком`, async ({ page }) => {
     await page.setViewportSize(size);
-    await page.goto('/people/');
+    await page.goto('/formula1/');
 
     const total = await page.locator('a.shot').count();
     await page.locator('a.shot').first().click();
@@ -217,7 +219,7 @@ for (const [where, size] of [
 test('быстрые щелчки по стрелке не выделяют кадр', async ({ page }) => {
   // Листая, по стрелке щёлкают быстро, и два щелчка подряд браузер считает
   // двойным: кадр выделялся целиком и заливался синим (замечено заказчицей).
-  await page.goto('/people/');
+  await page.goto('/formula1/');
   await page.locator('a.shot').first().click();
 
   const arrow = (await page.locator('.viewer__nav--next').boundingBox())!;
@@ -234,7 +236,7 @@ test('при открытии вокруг крестика нет рамки ф
   // Браузер ставил фокус на первую кнопку окна — на крестик — и обводил её
   // рамкой при каждом открытии, в том числе на телефоне, где клавиатуры нет
   // (замечено заказчицей). Фокус теперь у самого окна.
-  await page.goto('/people/');
+  await page.goto('/formula1/');
   await page.locator('a.shot').first().click();
 
   const ringed = await page.evaluate(() =>
@@ -244,7 +246,7 @@ test('при открытии вокруг крестика нет рамки ф
 });
 
 test('сербская версия просмотрщика подписана по-сербски', async ({ page }) => {
-  await page.goto('/sr/people/');
+  await page.goto('/sr/formula1/');
   await expect(page.locator('.viewer__close')).toHaveAttribute('aria-label', 'Zatvori');
   await expect(page.locator('.viewer__nav--next')).toHaveAttribute(
     'aria-label',

@@ -20,7 +20,22 @@ const photos = photosIn(gallery);
 
 // Beyond F1 показывается группами по сериям, остальные разделы — одной лентой:
 // там серия одна и та же, называть её нечем и незачем (см. groupsIn).
-const groups = groupsIn(gallery);
+// У групп Formula 1 названий в данных нет — они переводятся: полное
+// в заголовке группы, короткое (как было в меню) — в оглавлении (F1_P105).
+// `count` — имя группы для счётчиков Umami, одно на все языки: иначе
+// «People & Moments» и «Ljudi i trenuci» считались бы как две разные группы.
+const groups = groupsIn(gallery).map((group) =>
+  group.folder
+    ? {
+        ...group,
+        title: dict.galleries[group.folder].title,
+        short: dict.nav[group.folder],
+        count: t('en').galleries[group.folder].title,
+      }
+    : { ...group, count: group.title },
+);
+// Подпись оглавления: в Beyond это серии, в Formula 1 — группы раздела.
+const groupsNav = gallery === 'beyond' ? dict.gallery.seriesNav : dict.gallery.groupsNav;
 
 // Шапка раздела — тот же кадр, что стоит на карточке раздела на главной и
 // уходит в превью ссылки (COVERS). Меняется по-прежнему в одном месте:
@@ -90,7 +105,7 @@ const focusIn = header ? HERO_ASPECT : CARD_ASPECT;
         */}
         {groups.filter((group) => group.title).length > 1 && (
           <nav class="series-nav" aria-labelledby="series-nav-title">
-            <p id="series-nav-title" class="series-nav__title">{dict.gallery.seriesNav}</p>
+            <p id="series-nav-title" class="series-nav__title">{groupsNav}</p>
             <ul class="series-nav__list">
               {groups.filter((group) => group.title).map((group) => (
                 <li>
@@ -120,7 +135,7 @@ const focusIn = header ? HERO_ASPECT : CARD_ASPECT;
             */}
             {group.title && (
               <h2 class="series__title">
-                <a class="series__anchor" href={`#${group.slug}`} aria-label={group.title}>
+                <a class="series__anchor" href={`#${group.slug}`} aria-label={group.title} data-count={group.count}>
                   {group.title}
                 </a>
                 <span class="series__copied" data-copied={dict.gallery.copied} aria-live="polite" />

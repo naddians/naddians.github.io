@@ -67,10 +67,10 @@ test('клик по Instagram — это контакт', async ({ page }) => {
 });
 
 test('ссылка в меню: нажатие посчитано, и переход не ждёт отчёта', async ({ page }) => {
-  await page.locator('header nav a[href*="people"]').click();
-  await expect(page).toHaveURL(/\/people\/$/);
+  await page.locator('header nav a[href*="formula1"]').click();
+  await expect(page).toHaveURL(/\/formula1\/$/);
   // У каждого пункта меню свой счётчик (F1_P101).
-  expect((await events(page)).map(([name]) => name)).toContain('Меню: People');
+  expect((await events(page)).map(([name]) => name)).toContain('Меню: Formula 1');
 });
 
 test('Instagram партнёра — не контакт', async ({ page }) => {
@@ -86,8 +86,8 @@ test('у нажатий понятные имена, а не общее «Кли
   await page.locator('summary').first().click();
   await page.goto('/');
   await ready(page);
-  await page.locator('a.card[href*="track"]').click();
-  await page.waitForURL(/\/track\/$/);
+  await page.locator('a.card[href$="#on-track"]').click();
+  await page.waitForURL(/\/formula1\/#on-track$/);
   await ready(page);
   await page.locator('footer a[href*="license"]').click();
   await expect(page).toHaveURL(/\/license\/$/);
@@ -95,7 +95,8 @@ test('у нажатий понятные имена, а не общее «Кли
   const names = (await events(page)).map(([name, data]) => [name, Object.values(data ?? {})[0]]);
   expect(names).toEqual([
     ['Условия работы: пункт', expect.any(String)],
-    ['Карточка раздела', 'Track'],
+    // Плитка группы Formula 1 (F1_P105) — в счётчик группы, как плитка серии.
+    ['Formula 1: On-Track Action', 'с главной'],
     ['Подвал', 'Условия использования'],
   ]);
 });
@@ -115,7 +116,7 @@ test('переключение языка', async ({ page }) => {
 });
 
 test('кадр: какой открыли, как пролистали, сколько посмотрели', async ({ page }) => {
-  await page.goto('/people/');
+  await page.goto('/formula1/');
   await ready(page);
 
   await page.locator('a.shot').first().click();
@@ -159,7 +160,7 @@ test('кадр в Beyond знает свою серию', async ({ page }) => {
 });
 
 test('кадр по присланной ссылке', async ({ page }) => {
-  await page.goto('/people/#photo-2');
+  await page.goto('/formula1/#photo-2');
   await expect.poll(() => events(page)).toContainEqual([
     'Кадр',
     expect.objectContaining({ как: 'по ссылке' }),
@@ -189,7 +190,7 @@ test('открытый архив: своя ссылка в подвале и с
 });
 
 test('прокрутка: 25, 50, 75 и 100 % — у каждой страницы свои, по разу', async ({ page }) => {
-  await page.goto('/track/');
+  await page.goto('/formula1/');
   await ready(page);
   // Листаем колесом до самого низа, потом вверх и снова вниз: отметки не повторяются.
   for (let i = 0; i < 3; i++) {
@@ -200,10 +201,10 @@ test('прокрутка: 25, 50, 75 и 100 % — у каждой страниц
   await page.waitForTimeout(300);
   await page.mouse.wheel(0, 100000);
   await expect.poll(async () => (await events(page)).map(([name]) => name)).toEqual([
-    'Прокрутка: Track, 25 %',
-    'Прокрутка: Track, 50 %',
-    'Прокрутка: Track, 75 %',
-    'Прокрутка: Track, 100 %',
+    'Прокрутка: Formula 1, 25 %',
+    'Прокрутка: Formula 1, 50 %',
+    'Прокрутка: Formula 1, 75 %',
+    'Прокрутка: Formula 1, 100 %',
   ]);
 });
 

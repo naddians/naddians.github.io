@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<style>
+:root{--bg:#0a0a0b;--fg:#ededed;--muted:#b9b9bf;--inactive:#8a8a8e;--line:#1e1e21;--accent:#ff1e00;
+--font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e7e2;font-family:var(--font);padding:36px 40px;color:#111;width:1400px}
+h1{font-size:26px;margin:0 0 6px}.sub{font-size:15px;color:#555;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(3,375px);gap:44px 60px;justify-content:center}
+.card h2{font-size:19px;margin:0 0 4px}
+.card .how{font-size:13.5px;color:#444;margin:0 0 12px;min-height:76px;line-height:1.4}
+.card .note{font-size:13px;color:#7a2a00;margin:10px 0 0;line-height:1.4}
+.phone{width:375px;height:812px;background:var(--bg);color:var(--fg);border-radius:28px;overflow:hidden;position:relative;
+ box-shadow:0 0 0 8px #1b1b1d,0 12px 30px rgba(0,0,0,.25);font-size:14px;line-height:1.5}
+.hdr{height:103px;padding:8px 20px 6px;background:#0a0a0b;border-bottom:1px solid #151517;position:relative;z-index:3}
+.r1{display:flex;align-items:center;height:44px;justify-content:space-between}
+.name{font-weight:600;font-size:17px}
+.lang{font-size:13px;color:var(--inactive);display:flex;gap:9px}.lang b{color:var(--fg);font-weight:400}
+.nav{display:flex;justify-content:space-between;height:44px;align-items:center;font-size:14px;color:var(--inactive)}
+.bg{background-size:cover;background-position:center}
+.st{background:repeating-linear-gradient(135deg,#1c1c1f 0 10px,#26262a 10px 20px)}
+.scrim{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,10,11,0) 35%,rgba(10,10,11,.85) 75%,#0a0a0b)}
+.hin{position:absolute;left:20px;right:20px;bottom:22px}
+.t{font-size:30px;font-weight:600;line-height:1.15}.s{font-size:16px;margin:8px 0 6px}
+.g{font-size:13px;color:var(--muted)}.a{font-size:14.5px;margin-top:10px}.u{text-decoration:underline;text-underline-offset:3px}
+.new{outline:2px solid var(--accent);outline-offset:3px}
+.lbl{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--inactive)}
+.tag{position:absolute;font-size:11px;background:var(--accent);color:#fff;padding:2px 7px;border-radius:3px;z-index:5}
+.dots{display:flex;gap:6px;margin-top:14px}.dots i{width:22px;height:3px;background:#555;display:block}.dots i.on{background:var(--fg)}
+.circ{display:flex;gap:14px;padding:14px 20px 10px;overflow:hidden}
+.circ div{flex:0 0 62px;text-align:center;font-size:11px;color:var(--muted)}
+.circ b{display:block;width:62px;height:62px;border-radius:50%;border:2px solid #3a3a3e;margin-bottom:5px;background-size:cover;background-position:center}
+.pill{position:absolute;left:50%;transform:translateX(-50%);bottom:26px;background:rgba(237,237,237,.95);color:#0a0a0b;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.5);display:flex;gap:10px;align-items:center}
+.pill .th{width:26px;height:26px;border-radius:50%}
+</style></head><body>
+<h1>Вход в Static &amp; Details: шесть новых вариантов</h1>
+<p class="sub">Телефон 375×812, главная. Полка Static &amp; Details по-прежнему стоит третьей. Здесь только способ попасть к ней без долгой прокрутки. Новое обведено красным, кадры со стенда показаны штриховкой.</p>
+<div class="grid" id="g"></div>
+<script>
+const P='../../src/photos/';
+const hdr=`<div class="hdr"><div class="r1"><span class="name">Nadia Stelmashuk</span><span class="lang"><b>EN</b><span>SR</span><span>DE</span></span></div><div class="nav"><span>On-Track</span><span>People</span><span>Circuit</span><span>Beyond F1</span><span>Contact</span></div></div>`;
+const htxt=(x='')=>`<div class="t">Nadia Stelmashuk</div><div class="s">Capturing emotion</div><div class="g">Motorsport photographer · Belgrade &amp; worldwide</div><div class="a">I bring a point of view to a weekend, not just a checklist. <span class="u">About me</span>.</div>${x}`;
+const V=[
+{t:'1. Первый кадр листается',
+ how:'Первый кадр главной — не один снимок, а два-три. Они сменяются сами или свайпом: болид на трассе, потом машина на стенде с подписью «Static & Details →».',
+ note:'Бренды потом станут третьим кадром. Посетитель сразу видит, что вы снимаете не только гонки.',
+ body:`${hdr}<div class="st new" style="position:relative;height:709px"><div class="scrim"></div>
+ <div class="hin"><div class="lbl" style="color:var(--fg)">Static &amp; Details</div><div class="t" style="margin-top:4px">Cars off the track</div>
+ <div class="a" style="color:var(--muted)">Shows, studios, details close up. <span class="u" style="color:var(--fg)">See all</span> →</div>
+ <div class="dots"><i></i><i class="on"></i><i></i></div></div>
+ <div class="tag" style="top:120px;left:20px">2-й кадр из трёх</div></div>`},
+
+{t:'2. Первый экран пополам',
+ how:'Первый экран делится на два кадра: сверху гонка с вашим именем, снизу машина на стенде и надпись «Static & Details». Это две двери, но из фотографий, а не из кнопок.',
+ note:'Бренды потом станут третьей полосой. Первый экран будет короче, зато выбор виден сразу.',
+ body:`${hdr}<div class="bg" style="position:relative;height:430px;background-image:url(${P}hero.jpg);background-position:62% 40%"><div class="scrim"></div>
+ <div class="hin" style="bottom:16px"><div class="t">Nadia Stelmashuk</div><div class="s" style="margin-bottom:0">Motorsport · Capturing emotion</div></div></div>
+ <div class="st new" style="position:relative;height:276px;margin-top:3px"><div class="scrim" style="background:linear-gradient(to bottom,rgba(10,10,11,0) 40%,rgba(10,10,11,.85))"></div>
+ <div class="hin" style="bottom:18px"><div class="lbl" style="color:var(--fg)">Static &amp; Details</div><div style="font-size:20px;font-weight:600">Cars at shows, close-ups →</div></div></div>`},
+
+{t:'3. Кружки как в Instagram',
+ how:'Сразу под шапкой ряд кружков, как «Актуальное» в Instagram: все разделы, Static в их числе. Его видно на первом экране, и для вашей аудитории это знакомый жест.',
+ note:'Бренды потом станут ещё одним кружком. Если не влезут на экран, ряд листается вбок.',
+ body:`${hdr}<div class="circ"><div><b style="background-image:url(${P}track/010-on-track.jpg)"></b>On-Track</div><div><b style="background-image:url(${P}people/010-people.jpg)"></b>People</div><div><b style="background-image:url(${P}atmosphere/010-circuit.jpg)"></b>Circuit</div><div><b style="background-image:url(${P}beyond/010-porsche.jpg)"></b>Beyond</div><div class="new" style="border-radius:8px"><b class="st" style="border-color:var(--fg)"></b><span style="color:var(--fg)">Static</span></div></div>
+ <div class="bg" style="position:relative;height:600px;background-image:url(${P}hero.jpg);background-position:62% center"><div class="scrim"></div><div class="hin">${htxt()}</div></div>`},
+
+{t:'4. Плавающая кнопка',
+ how:'Когда посетитель пролистал первый кадр, внизу экрана всплывает кнопка с миниатюрой: «Static & Details». Нажатие прокручивает к полке. Когда полка показалась, кнопка прячется.',
+ note:'Бренды потом попадут в ту же кнопку: «Static · Brands», нажатие по каждому слову.',
+ body:`${hdr}<div style="padding:18px 20px 0"><div class="lbl">Formula 1</div>
+ <div class="bg" style="height:190px;margin-top:10px;background-image:url(${P}track/010-on-track.jpg)"></div>
+ <div style="display:flex;gap:8px;margin-top:8px"><div class="bg" style="flex:1;height:160px;background-image:url(${P}people/010-people.jpg)"></div><div class="bg" style="flex:1;height:160px;background-image:url(${P}atmosphere/010-circuit.jpg)"></div></div>
+ <div class="lbl" style="margin-top:24px">Beyond F1</div>
+ <div style="display:flex;gap:8px;margin-top:10px"><div class="bg" style="flex:1;height:160px;background-image:url(${P}beyond/010-porsche.jpg)"></div><div class="bg" style="flex:1;height:160px;background-image:url(${P}beyond/010-f2.jpg)"></div></div></div>
+ <div class="pill new"><span class="th st"></span>Static &amp; Details ↓</div>`},
+
+{t:'5. Окошко в углу первого кадра',
+ how:'В правом нижнем углу первого кадра маленькая фотография со стенда в рамке, а под ней подпись «Static & Details». Это кадр в кадре, а не ссылка текстом.',
+ note:'Бренды потом станут вторым окошком рядом.',
+ body:`${hdr}<div class="bg" style="position:relative;height:709px;background-image:url(${P}hero.jpg);background-position:62% center"><div class="scrim"></div>
+ <div class="hin" style="right:150px">${htxt()}</div>
+ <div class="new" style="position:absolute;right:20px;bottom:24px;width:112px"><div class="st" style="height:140px;border:1px solid #4a4a4e"></div><div style="font-size:12px;margin-top:6px;line-height:1.3">Static &amp;<br>Details →</div></div></div>`},
+
+{t:'6. Полоса-новость над шапкой',
+ how:'Над шапкой узкая полоса: «New: Static & Details — cars at shows →». Она только на главной и уезжает при прокрутке, так что шапка остаётся 103px. Убрать её можно, когда раздел перестанет быть новым.',
+ note:'Потом эта же полоса объявит бренды.',
+ body:`<div class="new" style="height:36px;background:#18181b;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted);gap:6px;position:relative;z-index:4;outline-offset:-2px"><span style="color:var(--accent);font-weight:600">New</span> Static &amp; Details · <span class="u" style="color:var(--fg)">cars at shows</span> →</div>${hdr}
+ <div class="bg" style="position:relative;height:673px;background-image:url(${P}hero.jpg);background-position:62% center"><div class="scrim"></div><div class="hin">${htxt()}</div></div>`},
+];
+document.getElementById('g').innerHTML=V.map(v=>`<div class="card"><h2>${v.t}</h2><p class="how">${v.how}</p><div class="phone">${v.body}</div><p class="note">${v.note}</p></div>`).join('');
+</script></body></html>

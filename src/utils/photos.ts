@@ -1,4 +1,4 @@
-import { BEYOND_SERIES, type GallerySlug } from '../data/site';
+import { BEYOND_SERIES, F1_GROUPS, type GallerySlug, type PhotoFolder } from '../data/site';
 
 export interface Photo {
   alt: string;
@@ -8,6 +8,8 @@ export interface Photo {
 /** Группа кадров внутри раздела: серия и её кадры (BEYOND_SERIES в site.ts). */
 export interface PhotoGroup {
   slug: string;
+  /** Папка группы Formula 1 — по ней берутся переведённые названия (F1_GROUPS). */
+  folder?: PhotoFolder;
   title: string;
   /** Название в оглавлении раздела, если полное там длинно (BEYOND_SERIES). */
   short?: string;
@@ -51,17 +53,28 @@ function slugFromPath(path: string): string {
   return file.replace(/\.[^.]+$/, '').replace(/^\d+[-_]/, '').toLowerCase();
 }
 
-/** Кадры одной галереи в порядке префикса NN- в имени файла. */
-export function photosIn(gallery: GallerySlug): Photo[] {
+/** Кадры одной папки в порядке префикса NN- в имени файла. */
+function photosInFolder(folder: string): Photo[] {
   return Object.entries(MODULES)
-    .filter(([path]) => path.startsWith(`/src/photos/${gallery}/`))
+    .filter(([path]) => path.startsWith(`/src/photos/${folder}/`))
     .sort(([a], [b]) => a.localeCompare(b, 'en'))
     .map(([path, mod]) => ({ alt: captionFor(path) ?? altFromPath(path), image: mod.default }));
 }
 
 /**
+ * Кадры раздела или одной папки в порядке префикса NN- в имени файла.
+ * У Formula 1 своей папки нет — это кадры трёх групп подряд, в порядке
+ * F1_GROUPS (F1_P105).
+ */
+export function photosIn(gallery: GallerySlug | PhotoFolder): Photo[] {
+  if (gallery === 'formula1') return F1_GROUPS.flatMap(({ folder }) => photosInFolder(folder));
+  return photosInFolder(gallery);
+}
+
+/**
  * Разделы, которые показываются не одной лентой, а группами с заголовками.
- * Пока такой один — Beyond F1, где группа = серия (site.ts, BEYOND_SERIES).
+ * Здесь Beyond F1, где группа = серия (site.ts, BEYOND_SERIES). Formula 1
+ * тоже разложен по группам, но они берутся из папок — см. groupsIn.
  */
 const GROUPED: Partial<Record<GallerySlug, readonly { slug: string; title: string; short?: string }[]>> = {
   beyond: BEYOND_SERIES,
@@ -77,6 +90,14 @@ const GROUPED: Partial<Record<GallerySlug, readonly { slug: string; title: strin
  * группой без заголовка.
  */
 export function groupsIn(gallery: GallerySlug): PhotoGroup[] {
+  // Formula 1: группа = папка (F1_GROUPS), а не хвост имени файла, как в
+  // Beyond. Названия пустые — их ставит страница на языке посетителя.
+  if (gallery === 'formula1') {
+    return F1_GROUPS.map(({ slug, folder }) => ({ slug, folder, title: '', photos: photosInFolder(folder) })).filter(
+      (group) => group.photos.length > 0,
+    );
+  }
+
   const series = GROUPED[gallery];
   if (!series) return [];
 

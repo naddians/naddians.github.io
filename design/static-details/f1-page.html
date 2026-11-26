@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<style>
+:root{--bg:#0a0a0b;--fg:#ededed;--muted:#b9b9bf;--inactive:#8a8a8e;--line:#1e1e21;--accent:#ff1e00;
+--font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e7e2;font-family:var(--font);padding:36px 40px;color:#111;width:1400px}
+h1{font-size:26px;margin:0 0 6px}.sub{font-size:15px;color:#555;margin:0 0 24px;max-width:1250px}
+h2.part{font-size:20px;margin:30px 0 14px}
+.menus{display:grid;grid-template-columns:repeat(3,375px);gap:20px 60px;justify-content:center}
+.menus .cap{font-size:14px;font-weight:600;margin:0 0 8px}.menus .cap small{display:block;font-weight:400;color:#555;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,375px);gap:44px 60px;justify-content:center}
+.card h3{font-size:19px;margin:0 0 4px}
+.card .how{font-size:13.5px;color:#444;margin:0 0 12px;min-height:76px;line-height:1.4}
+.card .note{font-size:13px;color:#7a2a00;margin:10px 0 0;line-height:1.4}
+.phone{width:375px;height:812px;background:var(--bg);color:var(--fg);border-radius:28px;overflow:hidden;position:relative;
+ box-shadow:0 0 0 8px #1b1b1d,0 12px 30px rgba(0,0,0,.25);font-size:14px;line-height:1.5}
+.strip{width:375px;background:var(--bg);color:var(--fg);border-radius:14px;overflow:hidden;box-shadow:0 0 0 6px #1b1b1d}
+.hdr{height:103px;padding:8px 20px 6px;background:#0a0a0b;border-bottom:1px solid #151517;position:relative;z-index:3}
+.r1{display:flex;align-items:center;height:44px;justify-content:space-between}
+.name{font-weight:600;font-size:17px}
+.lang{font-size:13px;color:var(--inactive);display:flex;gap:9px}.lang b{color:var(--fg);font-weight:400}
+.nav{white-space:nowrap;display:flex;justify-content:space-between;height:44px;align-items:center;font-size:14px;color:var(--inactive)}
+.nav .on{color:var(--fg);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.nav .ghost{color:#4a4a4e;border:1px dashed #4a4a4e;padding:0 5px;border-radius:3px}
+.bg{background-size:cover;background-position:center}
+.scrim{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,10,11,0) 40%,rgba(10,10,11,.85) 80%,#0a0a0b)}
+.hin{position:absolute;left:20px;right:20px;bottom:18px}
+.ht{font-size:28px;font-weight:600;line-height:1.15}.hs{font-size:15px;color:var(--muted);margin-top:6px}
+.pad{padding:0 20px}
+.navlbl{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.toc{display:flex;gap:6px;flex-wrap:wrap;font-size:15px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.toc span{text-decoration:underline;text-decoration-color:#555;text-underline-offset:4px}
+.toc i{color:var(--inactive);font-style:normal}
+.stitle{font-size:14px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;margin:24px 0 16px}
+.shot{height:250px;margin-bottom:8px}
+.new{outline:2px solid var(--accent);outline-offset:3px}
+.tiles{display:flex;gap:8px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.tiles div{flex:1;height:150px;position:relative}
+.tiles span{position:absolute;left:8px;bottom:6px;font-size:13px;text-shadow:0 1px 3px #000}
+.sub2{position:sticky;display:flex;gap:22px;height:40px;align-items:center;padding:0 20px;background:#111113;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--inactive)}
+.sub2 .on{color:var(--fg)}
+</style></head><body>
+<h1>Formula 1 отдельным разделом, как Beyond</h1>
+<p class="sub">Телефон 375px. On-Track, People и Circuit переезжают внутрь одной страницы Formula 1 и становятся на ней тремя группами, как серии в Beyond. Тексты под заголовками — заглушки, их пишете вы. Первым кадром стоит один из кадров On-Track, его тоже выбираете вы.</p>
+
+<h2 class="part">Меню: что освобождается</h2>
+<div class="menus">
+ <div><p class="cap">Сейчас<small>пять пунктов, строка заполнена</small></p><div class="strip"><div class="hdr"><div class="r1"><span class="name">Nadia Stelmashuk</span><span class="lang"><b>EN</b><span>SR</span><span>DE</span></span></div><div class="nav"><span>On-Track</span><span>People</span><span>Circuit</span><span>Beyond F1</span><span>Contact</span></div></div></div></div>
+ <div><p class="cap">После переделки<small>три пункта, два места свободны</small></p><div class="strip"><div class="hdr"><div class="r1"><span class="name">Nadia Stelmashuk</span><span class="lang"><b>EN</b><span>SR</span><span>DE</span></span></div><div class="nav" style="justify-content:flex-start;gap:16px"><span class="on new" style="outline-offset:2px">Formula 1</span><span>Beyond F1</span><span>Contact</span><span class="ghost">＋</span><span class="ghost">＋</span></div></div></div></div>
+ <div><p class="cap">Когда появятся кадры<small>Static ляжет в меню сам, как только в папке будут фото</small></p><div class="strip"><div class="hdr"><div class="r1"><span class="name">Nadia Stelmashuk</span><span class="lang"><b>EN</b><span>SR</span><span>DE</span></span></div><div class="nav"><span>Formula 1</span><span>Beyond F1</span><span>Static</span><span>Brands</span><span>Contact</span></div></div></div></div>
+</div>
+
+<h2 class="part">Страница Formula 1: три варианта начала</h2>
+<div class="grid" id="g"></div>
+<script>
+const P='../../src/photos/';
+const hdr=`<div class="hdr"><div class="r1"><span class="name">Nadia Stelmashuk</span><span class="lang"><b>EN</b><span>SR</span><span>DE</span></span></div><div class="nav"><span class="on">Formula 1</span><span>Beyond F1</span><span>Contact</span></div></div>`;
+const hero=(h)=>`<div class="bg" style="position:relative;height:${h}px;background-image:url(${P}track/020-on-track.jpg)"><div class="scrim"></div><div class="hin"><div class="ht">Formula 1</div><div class="hs">On track, people and the circuit</div></div></div>`;
+const group=(t,f)=>`<div class="stitle">${t}</div><div class="bg shot" style="background-image:url(${P}${f})"></div>`;
+const V=[
+{t:'A. Точно как Beyond',
+ how:'Первый кадр с заголовком, под ним оглавление текстом «On-Track · People · Circuit», дальше три группы с заголовками. Каждая группа открывается по ссылке /formula1/#people, как серии в Beyond.',
+ note:'Самый согласованный вариант: обе гоночные страницы устроены одинаково, код оглавления и якорей уже есть.',
+ body:`${hdr}${hero(360)}<div class="pad" style="padding-top:20px"><p class="navlbl">Inside</p><div class="toc new"><span>On-Track</span><i>·</i><span>People</span><i>·</i><span>Circuit</span></div>${group('On-Track Action','track/010-on-track.jpg')}</div>`},
+{t:'B. Оглавление кадрами',
+ how:'Всё как в A, но оглавление не словами, а тремя плитками с кадром — как полка Formula 1 на главной сейчас. Человек, который привык к старым вкладкам, сразу узнаёт три раздела.',
+ note:'Отличается от Beyond, где оглавление текстом. Если брать B, логично и в Beyond сделать плитки.',
+ body:`${hdr}${hero(300)}<div class="pad" style="padding-top:18px"><div class="tiles new"><div class="bg" style="background-image:url(${P}track/010-on-track.jpg)"><span>On-Track</span></div><div class="bg" style="background-image:url(${P}people/010-people.jpg)"><span>People</span></div><div class="bg" style="background-image:url(${P}atmosphere/010-circuit.jpg)"><span>Circuit</span></div></div>${group('On-Track Action','track/040-on-track.jpg')}</div>`},
+{t:'C. Как A, плюс полоска при прокрутке',
+ how:'Начало как в A. Когда листаешь ниже, под шапкой прилипает тонкая полоска «On-Track · People · Circuit», и в ней подсвечена группа, в которой вы сейчас. Здесь показан момент внутри People.',
+ note:'Удобно на длинной странице, но под шапкой появляется ещё 40px поверх кадров. Это можно сделать и в Beyond.',
+ body:`${hdr}<div class="sub2 new" style="outline-offset:-2px"><span>On-Track</span><span class="on">People</span><span>Circuit</span></div>
+ <div class="pad"><div class="bg shot" style="height:300px;margin-top:8px;background-image:url(${P}people/020-people.jpg)"></div><div class="bg shot" style="height:220px;background-image:url(${P}people/030-people.jpg)"></div>${group('Circuit & Atmosphere','atmosphere/020-circuit.jpg')}</div>`},
+];
+document.getElementById('g').innerHTML=V.map(v=>`<div class="card"><h3>${v.t}</h3><p class="how">${v.how}</p><div class="phone">${v.body}</div><p class="note">${v.note}</p></div>`).join('');
+</script></body></html>

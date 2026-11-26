@@ -3,9 +3,10 @@
   "slogan": "Hvatam emocije",
   "tagline": "Motosport fotografkinja · Beograd i ceo svet",
   "nav": {
+    "formula1": "Formula 1",
     "track": "Na stazi",
     "people": "Ljudi",
-    "atmosphere": "Atmosfera",
+    "atmosphere": "Staza i atmosfera",
     "beyond": "Van F1",
     "about": "O meni",
     "contact": "Kontakt",
@@ -13,6 +14,11 @@
     "freearchive": "Arhiva"
   },
   "galleries": {
+    "formula1": {
+      "title": "Formula 1",
+      "description": "Trkački vikend iz svakog ugla",
+      "short": "Trkački vikend iz svakog ugla"
+    },
     "track": {
       "title": "Akcija na stazi",
       "description": "Bolidi u pokretu: panning, apeksi, zone kočenja",
@@ -160,6 +166,7 @@
     "empty": "Fotografije uskoro.",
     "copied": "Link je kopiran",
     "seriesNav": "Snimljene serije",
+    "groupsNav": "Istraži",
     "viewer": {
       "open": "Prikaži veće",
       "close": "Zatvori",
@@ -191,17 +198,9 @@
       "title": "Nadia Stelmashuk — motosport fotografkinja",
       "description": "Formula 1 i motosport fotografija. Bazirana u Beogradu, snimam širom sveta."
     },
-    "track": {
-      "title": "Akcija na stazi — Nadia Stelmashuk",
-      "description": "Bolidi Formule 1 u pokretu: panning, apeksi i zone kočenja."
-    },
-    "people": {
-      "title": "Ljudi i trenuci — Nadia Stelmashuk",
-      "description": "Vozači, timovi i navijači izbliza: portreti i emocije sa trkačkog vikenda Formule 1."
-    },
-    "atmosphere": {
-      "title": "Staza i atmosfera — Nadia Stelmashuk",
-      "description": "Široki kadrovi staze Formule 1: tribine, detalji uz stazu i noć."
+    "formula1": {
+      "title": "Formula 1 — Nadia Stelmashuk",
+      "description": "Trkački vikendi Formule 1: bolidi u pokretu, vozači i timovi izbliza i široki kadrovi staze."
     },
     "beyond": {
       "title": "Van Formule 1 — Nadia Stelmashuk",

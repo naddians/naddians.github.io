@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<style>
+:root{--bg:#0a0a0b;--fg:#ededed;--muted:#b9b9bf;--inactive:#8a8a8e;--line:#1e1e21;--accent:#ff1e00;
+--font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e7e2;font-family:var(--font);padding:36px 40px;color:#111;width:1400px}
+h1{font-size:26px;margin:0 0 6px}
+.sub{font-size:15px;color:#555;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(3,375px);gap:40px 60px;justify-content:center}
+.card h2{font-size:19px;margin:0 0 4px}
+.card .how{font-size:13.5px;color:#444;margin:0 0 12px;min-height:56px;line-height:1.4}
+.card .brand{font-size:13px;color:#7a2a00;margin:10px 0 0;line-height:1.4}
+.phone{width:375px;height:740px;background:var(--bg);color:var(--fg);border-radius:28px;overflow:hidden;position:relative;
+  box-shadow:0 0 0 8px #1b1b1d,0 12px 30px rgba(0,0,0,.25);font-size:14px;line-height:1.5}
+.hdr{height:103px;padding:8px 20px 6px;background:rgba(10,10,11,.92);position:relative;z-index:2;border-bottom:1px solid #151517}
+.r1{display:flex;align-items:center;height:44px;justify-content:space-between}
+.name{font-weight:600;font-size:17px;white-space:nowrap}
+.lang{font-size:13px;color:var(--inactive);display:flex;gap:9px}.lang b{color:var(--fg);font-weight:400}
+.nav{display:flex;justify-content:space-between;height:44px;align-items:center;font-size:14px;color:var(--inactive)}
+.nav .on{color:var(--fg);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.ph{background-size:cover;background-position:center}
+.pad{padding:0 20px}
+.shelf h3{font-size:15px;margin:18px 0 8px;font-weight:600}
+.row{display:flex;gap:8px;overflow:hidden}
+.tile{flex:0 0 150px;height:110px;border-radius:2px;position:relative}
+.tile span{position:absolute;left:8px;bottom:6px;font-size:12px;text-shadow:0 1px 3px #000}
+.ph-static{background:repeating-linear-gradient(135deg,#1c1c1f 0 10px,#232327 10px 20px);display:flex;align-items:center;justify-content:center;color:#8a8a8e;font-size:12px;text-align:center}
+.new{outline:2px solid var(--accent);outline-offset:3px}
+.newtxt{color:var(--accent)}
+.chip{font-size:12px;border:1px solid #3a3a3e;border-radius:999px;padding:3px 9px;color:var(--fg)}
+.foot{border-top:1px solid var(--line);padding:16px 20px;font-size:13px;color:var(--muted)}
+.foot .links{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+.btn{display:block;border:1px solid #3a3a3e;padding:12px 14px;margin:8px 0;font-size:14px}
+.btn small{display:block;color:var(--inactive);font-size:12px}
+.lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--inactive)}
+.arrow{position:absolute;font-size:12px;background:var(--accent);color:#fff;padding:2px 7px;border-radius:3px;z-index:3}
+</style></head><body>
+<h1>Где поселить «Static &amp; Details»: шесть вариантов</h1>
+<p class="sub">Всё на телефоне 375px с настоящей шапкой 103px. Новое обведено красным. Кадры со стенда показаны штриховкой: в inbox их пока нет. Под каждым макетом сказано, куда в этом варианте потом встанет раздел для брендов.</p>
+<div class="grid" id="g"></div>
+<script>
+const P='../../src/photos/';
+const hdr=(nav=true,extra='')=>`<div class="hdr"><div class="r1"><span class="name">Nadia Stelmashuk</span>${extra}<span class="lang"><b>EN</b><span>SR</span><span>DE</span></span></div>
+${nav===true?`<div class="nav"><span>On-Track</span><span>People</span><span>Circuit</span><span>Beyond F1</span><span>Contact</span></div>`:nav}</div>`;
+const st=(t='кадр<br>со стенда',w='')=>`<div class="tile ph-static" style="${w}">${t}</div>`;
+const img=(f,t,w='')=>`<div class="tile ph" style="background-image:url(${P}${f});${w}"><span>${t||''}</span></div>`;
+const foot=(extra='')=>`<div class="foot">© 2026 Nadia Stelmashuk<div class="links"><span>About</span><span>Contact</span><span>Image use</span><span>Archive</span>${extra}</div></div>`;
+
+const V=[
+{t:'1. Третья полка на главной',
+ how:'Главная уже из двух полок: Formula 1 и Beyond F1. Ниже встаёт третья, «Static & Details», со своей страницей. Меню не меняется.',
+ brand:'Бренды потом станут четвёртой полкой.',
+ body:`${hdr()}<div class="pad">
+ <div class="shelf"><h3>Formula 1</h3><div class="row">${img('track/010-on-track.jpg','On-Track')}${img('people/010-people.jpg','People')}</div></div>
+ <div class="shelf"><h3>Beyond F1</h3><div class="row">${img('beyond/010-porsche.jpg','Porsche Supercup')}${img('beyond/010-t4.jpg','T4 Series')}</div></div>
+ <div class="shelf new" style="padding-bottom:4px"><h3 class="newtxt">Static &amp; Details</h3><div class="row">${st()}${st('деталь<br>крупно')}</div></div>
+ </div>`},
+
+{t:'2. Тихая ссылка в подвале',
+ how:'Как Archive: страница есть, в подвале строчка «Static», а в основном ваша прямая ссылка в письме редакции. Остальной сайт не меняется.',
+ brand:'Потом рядом встанет «Brands». Подвал вмещает ещё одну-две ссылки.',
+ body:`${hdr()}<div class="ph" style="height:420px;background-image:url(${P}track/020-on-track.jpg)"></div>
+ <div class="pad" style="padding-top:14px;padding-bottom:14px;color:var(--muted);font-size:13px">…лента галереи…</div>
+ <div style="position:absolute;bottom:0;left:0;right:0">${foot('<span class="newtxt new" style="padding:0 3px">Static</span>')}</div>`},
+
+{t:'3. Вторая половина сайта',
+ how:'Справа в строке с именем маленькая кнопка «Editorial». За ней сайт для редакций со своим меню. Гоночная часть остаётся прежней.',
+ brand:'Бренды сразу встают вторым пунктом в меню этой половины.',
+ body:`${hdr(`<div class="nav" style="justify-content:flex-start;gap:22px"><span class="on">Static &amp; Details</span><span style="opacity:.45">Brands</span><span>Contact</span><span style="margin-left:auto">← Racing</span></div>`,`<span class="chip new" style="margin-left:auto;margin-right:6px">Editorial</span>`)}
+ <div class="pad" style="padding-top:16px"><div class="lbl">Editorial</div><div style="font-size:20px;font-weight:600;margin:2px 0 12px">Static &amp; Details</div>
+ <div class="row" style="flex-wrap:wrap">${st('','flex:0 0 335px;height:230px')}${st('деталь','flex:0 0 163px;height:150px')}${st('стенд','flex:0 0 164px;height:150px')}</div></div>
+ `},
+
+{t:'4. Две двери сразу под героем',
+ how:'На главной под первым кадром два входа: «Motorsport» (все нынешние разделы) и «Editorial»: машины без гонки, детали, выставки.',
+ brand:'Бренды встают третьей дверью или живут за дверью «Editorial».',
+ body:`${hdr()}<div class="ph" style="height:330px;background-image:url(${P}hero.jpg)"></div>
+ <div class="pad" style="padding-top:14px"><div class="lbl">Portfolio</div>
+ <div class="btn">Motorsport<small>On-Track · People · Circuit · Beyond F1</small></div>
+ <div class="btn new">Editorial<small>Static &amp; Details · cars off the track</small></div></div>`},
+
+{t:'5. Переход в конце каждой галереи',
+ how:'Внизу On-Track, People, Circuit и Beyond, перед подвалом, карточка «Also: Static & Details». Её видит тот, кто досмотрел ленту.',
+ brand:'Карточек может быть две: Static и Brands.',
+ body:`${hdr(`<div class="nav"><span class="on">On-Track</span><span>People</span><span>Circuit</span><span>Beyond F1</span><span>Contact</span></div>`)}
+ <div class="row" style="flex-direction:column;gap:8px;padding-top:0">${img('track/040-on-track.jpg','','flex:0 0 250px;height:250px')}</div>
+ <div class="pad" style="padding-top:18px"><div class="lbl">Also</div>
+ <div class="new" style="display:flex;gap:12px;align-items:center;margin-top:8px;border:1px solid #2a2a2e;padding:10px">${st('','flex:0 0 110px;height:80px')}<div><div style="font-weight:600">Static &amp; Details</div><div style="color:var(--muted);font-size:13px">Cars at shows, close-ups →</div></div></div></div>
+ <div style="position:absolute;bottom:0;left:0;right:0">${foot()}</div>`},
+
+{t:'6. Страница «For press»',
+ how:'Одна страница для редакций: две строки о том, что вы снимаете, раздел Static & Details и контакт. Ссылки на неё стоят в подвале и на странице Contact.',
+ brand:'Бренды встают второй главой на этой же странице, а потом могут переехать в «For brands».',
+ body:`${hdr(`<div class="nav"><span>On-Track</span><span>People</span><span>Circuit</span><span>Beyond F1</span><span class="on" style="text-decoration-color:transparent">Contact</span></div>`)}
+ <div class="pad" style="padding-top:16px"><div class="lbl newtxt">For press</div>
+ <div style="font-size:20px;font-weight:600;margin:2px 0 6px">Cars, details, shows</div>
+ <div style="color:var(--muted);font-size:13px;margin-bottom:12px">Две строки для редакций: что снимаю, как заказать.</div>
+ <h3 style="font-size:15px;margin:0 0 8px">Static &amp; Details</h3>
+ <div class="row" style="flex-wrap:wrap">${st('','flex:0 0 163px;height:150px')}${st('','flex:0 0 164px;height:150px')}</div>
+ <h3 style="font-size:15px;margin:16px 0 8px;opacity:.4">Brands — позже</h3>
+ <div class="btn new" style="text-align:center">Write for a commission</div></div>`},
+];
+document.getElementById('g').innerHTML=V.map(v=>`<div class="card"><h2>${v.t}</h2><p class="how">${v.how}</p><div class="phone">${v.body}</div><p class="brand">${v.brand}</p></div>`).join('');
+</script></body></html>

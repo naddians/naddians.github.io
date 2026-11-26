@@ -1,20 +1,16 @@
 /** Разделы с фотографиями. Порядок тот же, что в src/data/site.ts. */
-export const GALLERIES = ['track', 'people', 'atmosphere', 'beyond'] as const;
+export const GALLERIES = ['formula1', 'beyond'] as const;
 
 /** Все страницы сайта в обоих языках. Адреса со слешом на конце: trailingSlash: 'always'. */
 export const PAGES = [
   '/',
-  '/track/',
-  '/people/',
-  '/atmosphere/',
+  '/formula1/',
   '/beyond/',
   '/about/',
   '/contact/',
   '/license/',
   '/sr/',
-  '/sr/track/',
-  '/sr/people/',
-  '/sr/atmosphere/',
+  '/sr/formula1/',
   '/sr/beyond/',
   '/sr/about/',
   '/sr/contact/',

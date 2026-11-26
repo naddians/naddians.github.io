@@ -3,9 +3,10 @@
   "slogan": "Emotionen einfangen",
   "tagline": "Motorsportfotografin · Belgrad & weltweit",
   "nav": {
-    "track": "Strecke",
+    "formula1": "Formel 1",
+    "track": "Action",
     "people": "Menschen",
-    "atmosphere": "Kulisse",
+    "atmosphere": "Strecke & Atmosphäre",
     "beyond": "Neben F1",
     "about": "Über mich",
     "contact": "Kontakt",
@@ -13,6 +14,11 @@
     "freearchive": "Archiv"
   },
   "galleries": {
+    "formula1": {
+      "title": "Formel 1",
+      "description": "Ein Rennwochenende aus jedem Blickwinkel",
+      "short": "Ein Rennwochenende aus jedem Blickwinkel"
+    },
     "track": {
       "title": "Action auf der Strecke",
       "description": "Autos in Bewegung: Mitziehaufnahmen, Scheitelpunkte, Bremszonen",
@@ -160,6 +166,7 @@
     "empty": "Fotografien folgen in Kürze.",
     "copied": "Link kopiert",
     "seriesNav": "Fotografierte Serien",
+    "groupsNav": "Entdecken",
     "viewer": {
       "open": "Größer anzeigen",
       "close": "Schließen",
@@ -191,17 +198,9 @@
       "title": "Nadia Stelmashuk — Motorsportfotografin",
       "description": "Formel-1- und Motorsportfotografie von Nadia Stelmashuk. Ansässig in Belgrad, weltweit unterwegs."
     },
-    "track": {
-      "title": "Action auf der Strecke — Nadia Stelmashuk",
-      "description": "Formel-1-Autos in Bewegung: Mitziehaufnahmen, Scheitelpunkte und Bremszonen."
-    },
-    "people": {
-      "title": "Menschen & Momente — Nadia Stelmashuk",
-      "description": "Fahrer, Teams und Fans aus der Nähe: Porträts und Emotionen von einem Formel-1-Rennwochenende."
-    },
-    "atmosphere": {
-      "title": "Strecke & Atmosphäre — Nadia Stelmashuk",
-      "description": "Weite Blicke auf eine Formel-1-Strecke: Tribünen, Details am Streckenrand und die Nacht."
+    "formula1": {
+      "title": "Formel 1 — Nadia Stelmashuk",
+      "description": "Formel-1-Rennwochenenden: Autos in Bewegung, Fahrer und Teams aus der Nähe und weite Blicke auf die Strecke."
     },
     "beyond": {
       "title": "Abseits der Formel 1 — Nadia Stelmashuk",

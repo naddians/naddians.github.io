@@ -151,13 +151,40 @@ export const COLLABS = [
 export const GEAR = 'Canon system · 17–400 mm coverage';
 
 /**
- * Разделы-галереи. `slug` = имя папки в src/photos/ и кусок URL.
- * ВРЕМЕННЫЕ названия — заказчица пришлёт свои (CONTENT.md §3).
- * Меняется здесь + в src/i18n/*.json, папка переименовывается следом.
+ * Разделы-галереи — пункты меню. `slug` = кусок URL.
+ * У Beyond он же имя папки в src/photos/, а у Formula 1 своей папки нет:
+ * её кадры лежат в трёх папках групп (F1_GROUPS ниже).
+ * Новый раздел = строка здесь + тексты в src/i18n/*.json + страница в
+ * src/pages/. В меню он появится сам, когда у него будут кадры.
  */
-export const GALLERIES = ['track', 'people', 'atmosphere', 'beyond'] as const;
+export const GALLERIES = ['formula1', 'beyond'] as const;
 
 export type GallerySlug = (typeof GALLERIES)[number];
+
+/**
+ * Группы раздела Formula 1 (F1_P105, решение заказчицы 2026-11-23). До этого
+ * On-Track, People и Circuit были тремя отдельными пунктами меню; теперь это
+ * одна страница, устроенная как Beyond F1: шапка, оглавление и три группы с
+ * заголовками. Так в меню освободилось два места — под Static & Details и
+ * потом под бренды.
+ *
+ * `slug` — якорь группы в адресе: /formula1/#people. Он же стоит в старых
+ * адресах-перенаправлениях (astro.config.mjs): кто открыл /people/ по старой
+ * ссылке, попадает на эту группу.
+ * `folder` — папка с кадрами в src/photos/ и в inbox/. Папки не переименованы:
+ * `npm run photos` и обложки на главной работают как раньше.
+ * Названия групп — из src/i18n/*.json: полное из `galleries.<folder>.title`,
+ * в оглавлении — короткое из `nav.<folder>`.
+ * Порядок групп на странице = порядок здесь.
+ */
+export const F1_GROUPS = [
+  { slug: 'on-track', folder: 'track' },
+  { slug: 'people', folder: 'people' },
+  { slug: 'circuit', folder: 'atmosphere' },
+] as const;
+
+/** Папки с кадрами: группы Formula 1 и Beyond. */
+export type PhotoFolder = (typeof F1_GROUPS)[number]['folder'] | 'beyond';
 
 /**
  * Серии внутри раздела Beyond F1. Раздел устроен не так, как три остальных:
@@ -209,6 +236,9 @@ export const BEYOND_SERIES = [
  */
 export const COVERS: Record<string, string> = {
   '': 'hero.jpg',
+  // Formula 1 (F1_P105): Williams на пит-лейне — тот же кадр, что в шапке
+  // раздела (HEADERS ниже), чтобы превью ссылки показывало то, что на странице.
+  formula1: 'atmosphere/050-circuit.jpg',
   track: 'track/020-on-track.jpg',
   // Хэмилтон под зонтом. Номер сменился с 070 на 110, потом на 120 при
   // пересчёте порядка (2026-08-17, F1_P86 2026-09-17), затем на 130 и на 140
@@ -263,6 +293,14 @@ export const HEADERS: Record<string, { photo: string; focus?: string }> = {
   // синюю машину, которая по центру была обрезана пополам (выбор заказчицы,
   // варианты «C» и «1», F1_P100).
   beyond: { photo: 'beyond/010-drift.jpg', focus: '30% 74%' },
+  // Formula 1 (F1_P105, выбор заказчицы 2026-11-26 из макетов
+  // design/static-details/f1-hero-variants.jpg, вариант 4): Williams на
+  // пит-лейне. Кадр горизонтальный и в файле крупный (3329 px, он же обложка
+  // Contact), поэтому полосу во всю ширину выдерживает. Тот же кадр стоит
+  // в шапке Contact — повтор заказчица видела в макете и выбрала его.
+  // 60% по вертикали чуть опускает кадр: болид целиком, над ним не одни ноги
+  // механиков.
+  formula1: { photo: 'atmosphere/050-circuit.jpg', focus: '50% 60%' },
   // Контакты — не галерея, карточки на главной у них нет, поэтому кадр шапки
   // задаётся здесь же и пересчитывать его не от чего. Выбор заказчицы
   // (2026-08-15, F1_P39): трасса и трибуны, широкий спокойный кадр — слово

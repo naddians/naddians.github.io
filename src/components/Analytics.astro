@@ -50,9 +50,10 @@ import { UMAMI_WEBSITE_ID } from '../data/site';
   /** Страницы — по-русски и без языка: People на сербском — тоже People. */
   const PAGES: Record<string, string> = {
     '': 'главная',
-    track: 'Track',
-    people: 'People',
-    atmosphere: 'Atmosphere',
+    // On-Track, People и Circuit с F1_P105 — группы внутри Formula 1. Какая
+    // именно группа — видно по счётчику группы ниже («Formula 1: People &
+    // Moments»), как у серий Beyond.
+    formula1: 'Formula 1',
     beyond: 'Beyond F1',
     about: 'Обо мне',
     contact: 'Контакты',
@@ -101,8 +102,9 @@ import { UMAMI_WEBSITE_ID } from '../data/site';
       // для этой ссылки»). Откуда нажали — какая страница.
       if (el.matches('.footer__archive')) return count('Подвал: открытый архив', { откуда: target(location.href) });
       if (el.closest('footer')) return count('Подвал', { куда: to });
-      // Плитка серии — тоже .card, но считается ниже, вместе с серией.
-      if (el.matches('.card:not(.card--series)')) return count('Карточка раздела', { раздел: to });
+      // Плитка, ведущая на группу внутри раздела (серия Beyond или группа
+      // Formula 1, у её ссылки есть якорь), считается ниже, вместе с группой.
+      if (el.matches('.card') && !new URL(href).hash) return count('Карточка раздела', { раздел: to });
       if (el.matches('.cta__link')) return count('Напишите мне');
       // У каждой съёмки в открытом архиве свой счётчик, как у серий ниже:
       // «Архив: T4 Series Serbia · Round 6». Слово короткое, потому что имя
@@ -123,12 +125,16 @@ import { UMAMI_WEBSITE_ID } from '../data/site';
         ? 'из списка'
         : el.matches('.series__anchor')
           ? 'скопировали ссылку'
-          : el.matches('.card--series')
+          : el.matches('.card')
             ? 'с главной'
             : '';
       if (series) {
-        const title = document.querySelector(`${new URL(href).hash} .series__anchor`)?.getAttribute('aria-label') || text(el);
-        const page = el.matches('.card--series') ? to : target(location.href);
+        // Имя группы — одно на все языки (data-count): группы Formula 1
+        // переводятся, и без него сербская People считалась бы отдельно.
+        const anchor = document.querySelector<HTMLElement>(`${new URL(href).hash} .series__anchor`);
+        const title =
+          (el as HTMLElement).dataset.count || anchor?.dataset.count || anchor?.getAttribute('aria-label') || text(el);
+        const page = el.matches('.card') ? to : target(location.href);
         return count(`${page}: ${title}`.slice(0, 50), { как: series });
       }
       if (el.matches('summary')) return count('Условия работы: пункт', { пункт: text(el) });

@@ -29,9 +29,9 @@ export function t(locale: Locale): Dict {
 /** Ключи страниц = куски URL. Пустая строка — главная. */
 export const ROUTES = [
   '',
-  'track',
-  'people',
-  'atmosphere',
+  // On-Track, People и Circuit — с F1_P105 группы внутри Formula 1, а не
+  // свои страницы. Старые адреса ведут на группы (astro.config.mjs).
+  'formula1',
   'beyond',
   'about',
   'contact',

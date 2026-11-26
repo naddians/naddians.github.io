@@ -2,8 +2,8 @@
 import { Picture, getImage } from 'astro:assets';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import Base from '../../layouts/Base.astro';
-import { t, type Locale, type Route } from '../../i18n';
-import { AUTHOR, BEYOND_SERIES, CARD_FOCUS, COVERS, GALLERIES } from '../../data/site';
+import { t, type Locale } from '../../i18n';
+import { AUTHOR, BEYOND_SERIES, CARD_FOCUS, COVERS, F1_GROUPS } from '../../data/site';
 import { groupsIn, photoAt, photosIn } from '../../utils/photos';
 import { licenseLinks } from '../../utils/license';
 
@@ -39,7 +39,11 @@ const heroWidths = hero ? [...HERO_LADDER.filter((w) => w < hero.width), hero.wi
  * и строки в меню (см. Header.astro): наружу они выходят вместе с кадрами.
  * Плитка серии ведёт на её якорь на странице Beyond (/beyond/#t4, F1_P78).
  */
-const f1 = GALLERIES.filter((slug) => slug !== 'beyond' && photosIn(slug).length > 0).map((slug) => ({
+// С F1_P105 три плитки Formula 1 — не отдельные разделы, а группы одной
+// страницы: плитка ведёт на свою группу (/formula1/#people), как плитка серии
+// ведёт в Beyond. Обложки и названия — прежние, по папке группы.
+const f1 = F1_GROUPS.filter(({ folder }) => photosIn(folder).length > 0).map(({ slug: anchor, folder: slug }) => ({
+  anchor,
   slug,
   // Обложка та же, что уходит в превью ссылки (COVERS): раздел выглядит
   // одинаково и на главной, и в мессенджере, а менять её по-прежнему
@@ -181,8 +185,12 @@ const imageLd = {
       <>
         <h2 class="section__title">{dict.home.f1Title}</h2>
         <div class="cards cards--f1">
-          {f1.map(({ slug, cover, focus }, index) => (
-            <a class="card" href={getRelativeLocaleUrl(locale, slug as Route)}>
+          {f1.map(({ anchor, slug, cover, focus }, index) => (
+            <a
+              class="card"
+              href={`${getRelativeLocaleUrl(locale, 'formula1')}#${anchor}`}
+              data-count={t('en').galleries[slug].title}
+            >
               {cover && (
                 <Picture
                   src={cover}

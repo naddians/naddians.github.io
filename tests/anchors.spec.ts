@@ -144,3 +144,28 @@ test('открытый кадр не съедает адрес серии: за�
   await expect(page.locator('.viewer')).toBeHidden();
   await expect(page).toHaveURL(/\/beyond\/#f2$/);
 });
+
+/**
+ * F1_P105: On-Track, People и Circuit — группы страницы Formula 1. Старые
+ * адреса разделов уже разосланы и проиндексированы, поэтому они не умирают,
+ * а ведут на свою группу — на всех трёх языках.
+ */
+for (const [from, to] of [
+  ['/track/', '/formula1/#on-track'],
+  ['/people/', '/formula1/#people'],
+  ['/atmosphere/', '/formula1/#circuit'],
+  ['/sr/people/', '/sr/formula1/#people'],
+  ['/de/atmosphere/', '/de/formula1/#circuit'],
+]) {
+  test(`старый адрес ${from} ведёт на группу ${to}`, async ({ page }) => {
+    await page.goto(from);
+    await expect(page).toHaveURL(new RegExp(`${to.replace(/\//g, '\\/')}$`));
+    await expect(page.locator(`section${to.slice(to.indexOf('#'))}`)).toBeInViewport();
+  });
+}
+
+test('formula1: оглавление из трёх групп, как в Beyond', async ({ page }) => {
+  await page.goto('/formula1/');
+  await expect(page.locator('.series-nav a')).toHaveText(['On-Track', 'People', 'Circuit & Atmosphere']);
+  await expect(page.locator('.series__anchor')).toHaveText(['On-Track Action', 'People & Moments', 'Circuit & Atmosphere']);
+});

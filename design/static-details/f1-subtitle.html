@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<style>
+:root{--bg:#0a0a0b;--fg:#ededed;--muted:#b9b9bf;--inactive:#8a8a8e;--accent:#ff1e00;
+--font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e7e2;font-family:var(--font);padding:36px 40px;color:#111;width:2060px}
+h1{font-size:26px;margin:0 0 6px}.sub{font-size:15px;color:#555;margin:0 0 26px;max-width:1700px;line-height:1.45}
+.grid{display:grid;grid-template-columns:repeat(5,375px);gap:34px 30px}
+.lab{font-size:15px;font-weight:600;margin:0 0 8px;min-height:40px;line-height:1.35}.lab small{display:block;font-weight:400;color:#7a2a00;font-size:13px}
+.dev{background:var(--bg);color:var(--fg);overflow:hidden;box-shadow:0 0 0 6px #1b1b1d;border-radius:10px}
+.hero{position:relative;height:412px;background:url(../../src/photos/atmosphere/050-circuit.jpg) 50% 60%/cover}
+.scrim{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,10,11,0) 40%,rgba(10,10,11,.85))}
+.hin{position:absolute;left:20px;right:20px;bottom:20px}
+.t{font-size:30px;font-weight:600;line-height:1.15}
+.s{font-size:16px;margin-top:8px;line-height:1.4}
+.beyond{grid-column:1/-1;font-size:14px;color:#444;margin-top:-6px}
+</style></head><body>
+<h1>Подзаголовок под «Formula 1»: десять вариантов</h1>
+<p class="sub">Телефон 375px, шапка с выбранным кадром Williams. Для сравнения: у Beyond F1 подзаголовок «Other racing series and championships», на главной — «Capturing emotion» и «I bring a point of view to a weekend, not just a checklist». Строки в тон им: без точки, коротко, по-английски. Переводы на SR и DE — после выбора.</p>
+<div class="grid" id="g"></div>
+<script>
+const V=[
+['On track, people and the circuit','сейчас стоит; повторяет три группы'],
+['Cars, people and the circuit on a race weekend','то же, плюс «гоночный уикенд»'],
+['The whole race weekend, from the grid to the grandstands','про охват: от стартового поля до трибун'],
+['On track, in the pit lane, in the crowd','три места, где вы снимаете'],
+['More than the race: the cars, the people, the place','с акцентом «не только гонка»'],
+['Every side of a race weekend','самый короткий из описательных'],
+['Speed, people and atmosphere','три слова — три группы, по настроению'],
+['Formula 1 race weekends, shot trackside','пара к Beyond: «…shot trackside» есть в его описании для поиска'],
+['Grand Prix weekends at Spa and Silverstone','конкретно где; если будут другие трассы — менять'],
+['The cars, the people and the moments between','ближе к «Capturing emotion» на главной'],
+];
+document.getElementById('g').innerHTML=V.map(([t,n],i)=>`<div><p class="lab">${i+1}. ${t}<small>${n}</small></p><div class="dev"><div class="hero"><div class="scrim"></div><div class="hin"><div class="t">Formula 1</div><div class="s">${t}</div></div></div></div></div>`).join('');
+</script></body></html>

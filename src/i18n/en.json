@@ -3,9 +3,10 @@
   "slogan": "Capturing emotion",
   "tagline": "Motorsport photographer · Belgrade & worldwide",
   "nav": {
+    "formula1": "Formula 1",
     "track": "On-Track",
     "people": "People",
-    "atmosphere": "Circuit",
+    "atmosphere": "Circuit & Atmosphere",
     "beyond": "Beyond F1",
     "about": "About",
     "contact": "Contact",
@@ -13,6 +14,11 @@
     "freearchive": "Archive"
   },
   "galleries": {
+    "formula1": {
+      "title": "Formula 1",
+      "description": "Every side of a race weekend",
+      "short": "Every side of a race weekend"
+    },
     "track": {
       "title": "On-Track Action",
       "description": "Cars in motion: panning, apexes, braking zones",
@@ -155,6 +161,7 @@
     "empty": "Photographs are coming soon.",
     "copied": "Link copied",
     "seriesNav": "Captured series",
+    "groupsNav": "Explore",
     "viewer": {
       "open": "View larger",
       "close": "Close",
@@ -186,17 +193,9 @@
       "title": "Nadia Stelmashuk — Motorsport Photographer",
       "description": "Formula 1 and motorsport photography by Nadia Stelmashuk. Based in Belgrade, shooting worldwide."
     },
-    "track": {
-      "title": "On-Track Action — Nadia Stelmashuk",
-      "description": "Formula 1 cars in motion: panning shots, apexes and braking zones."
-    },
-    "people": {
-      "title": "People & Moments — Nadia Stelmashuk",
-      "description": "Drivers, teams and fans up close: portraits and emotion from a Formula 1 race weekend."
-    },
-    "atmosphere": {
-      "title": "Circuit & Atmosphere — Nadia Stelmashuk",
-      "description": "Wide views of a Formula 1 circuit: grandstands, trackside details and night."
+    "formula1": {
+      "title": "Formula 1 — Nadia Stelmashuk",
+      "description": "Formula 1 race weekends: cars in motion, drivers and teams up close, and wide views of the circuit."
     },
     "beyond": {
       "title": "Beyond Formula 1 — Nadia Stelmashuk",
