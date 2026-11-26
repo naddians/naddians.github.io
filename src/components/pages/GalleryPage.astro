@@ -174,6 +174,75 @@ const focusIn = header ? HERO_ASPECT : CARD_ASPECT;
 
 <script>
   /**
+   * Оглавление прилипает под шапку, когда страницу тянут вверх (F1_P108).
+   *
+   * Липнет оно стилями (position: sticky, global.css), а здесь решается,
+   * показывать ли его: листают вниз — смотрят кадры, оглавление уходит под
+   * шапку и не закрывает их; потянули вверх — значит, ищут, куда перейти,
+   * и оно тут как тут, как адресная строка в мобильном браузере.
+   */
+  const nav = document.querySelector<HTMLElement>('.series-nav');
+  const siteHeader = document.querySelector<HTMLElement>('.header');
+
+  if (nav && siteHeader) {
+    // Высота шапки — место, где оглавление встаёт. Она не одна: 103px на
+    // телефоне, 59px на компьютере, а на 320px меню ложится в две строки.
+    const measure = () =>
+      document.documentElement.style.setProperty('--header-h', `${siteHeader.offsetHeight}px`);
+    measure();
+    new ResizeObserver(measure).observe(siteHeader);
+
+    let last = scrollY;
+    // Пока страница сама едет к серии после нажатия в оглавлении, направление
+    // прокрутки ничего не значит: при прыжке вверх оглавление иначе осталось
+    // бы на экране и закрыло заголовок серии, к которой прыгнули.
+    let jumpingUntil = 0;
+    // Мелкую дрожь пальца за смену направления не считаем.
+    const SLACK = 6;
+
+    const update = () => {
+      const y = scrollY;
+      const stuck = nav.getBoundingClientRect().top <= siteHeader.offsetHeight + 0.5 && y > 0;
+      nav.classList.toggle('is-stuck', stuck);
+
+      if (!stuck) {
+        nav.classList.remove('is-hidden');
+      } else if (performance.now() < jumpingUntil) {
+        nav.classList.add('is-hidden');
+      } else if (y > last + SLACK) {
+        nav.classList.add('is-hidden');
+      } else if (y < last - SLACK) {
+        nav.classList.remove('is-hidden');
+      } else {
+        return; // направление не ясно — ничего не меняем и не запоминаем
+      }
+      last = y;
+    };
+
+    let queued = false;
+    addEventListener(
+      'scroll',
+      () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(() => {
+          queued = false;
+          update();
+        });
+      },
+      { passive: true },
+    );
+
+    nav.addEventListener('click', (event) => {
+      if (!(event.target as Element).closest('a')) return;
+      if (nav.classList.contains('is-stuck')) nav.classList.add('is-hidden');
+      jumpingUntil = performance.now() + 600;
+    });
+
+    update();
+  }
+
+  /**
    * Адрес серии — и в адресной строке, и в буфере обмена (F1_P78).
    *
    * Долистал до Formula 2 — в строке браузера /beyond/#f2; нажал по заголовку

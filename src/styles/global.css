@@ -1067,12 +1067,63 @@ html.is-viewing {
   margin-bottom: clamp(24px, 2.5vw, 36px);
   padding-bottom: clamp(16px, 2vw, 28px);
   border-bottom: 1px solid var(--line);
-  /* Точка-разделитель стоит перед каждым пунктом, а список сдвинут влево на
-     ширину точки: у пункта, с которого начинается строка, точка уходит за край
-     и обрезается. Иначе при переносе строка начиналась бы с точки или ею
-     кончалась — посчитать заранее, где перенесётся, нельзя, это зависит
-     от ширины экрана. */
-  overflow: hidden;
+  /* Оглавление прилипает под шапку сайта, когда посетитель тянет страницу
+     вверх, и уходит под неё, когда листает дальше вниз (F1_P108): посреди
+     ленты до соседней серии иначе только листать обратно к началу раздела.
+     Липнет само оглавление, а не его копия, — так это тот же кусочек
+     страницы, а место под ним в ленте не прыгает. Когда прилипло, а когда
+     спрятано — решает скрипт в GalleryPage.astro (.is-stuck / .is-hidden);
+     --header-h — высота шапки, её тоже меряет скрипт (103px на телефоне).
+     12px сверху — воздух между шапкой и подписью, когда прилипло: отступ
+     внутрь и такие же поля наружу, в ленте всё стоит, где стояло. */
+  position: sticky;
+  top: var(--header-h, 0px);
+  z-index: 15;
+  padding-top: 12px;
+  margin-top: -12px;
+  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0.25s;
+}
+
+/* Подложка прилипшего оглавления — во всю ширину окна, как у шапки, а не по
+   колонке текста: иначе по бокам между ним и шапкой выглядывали бы кадры.
+   Ширину даёт border-image с выносом за края: в отличие от широкого блока,
+   вынос не добавляет странице прокрутки вбок. */
+.series-nav::before,
+.series-nav::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.series-nav::before {
+  border-image: linear-gradient(var(--bg) 0 0) fill 0 // 0 100vmax;
+}
+
+.series-nav::after {
+  top: auto;
+  bottom: -1px;
+  height: 1px;
+  border-image: linear-gradient(var(--line) 0 0) fill 0 // 0 100vmax;
+}
+
+.series-nav.is-stuck::before,
+.series-nav.is-stuck::after {
+  opacity: 1;
+}
+
+.series-nav.is-hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .series-nav {
+    transition: none;
+  }
 }
 
 .series-nav__title {
@@ -1090,6 +1141,13 @@ html.is-viewing {
   list-style: none;
   padding: 0;
   margin: 0 0 0 -22px;
+  /* Точка-разделитель стоит перед каждым пунктом, а список сдвинут влево на
+     ширину точки: у пункта, с которого начинается строка, точка уходит за край
+     и обрезается. Иначе при переносе строка начиналась бы с точки или ею
+     кончалась — посчитать заранее, где перенесётся, нельзя, это зависит
+     от ширины экрана. Режется только левый край списка: раньше резало всё
+     оглавление, и под нож попала бы его подложка во всю ширину. */
+  clip-path: inset(-16px -16px -16px 22px);
 }
 
 .series-nav__list li::before {
