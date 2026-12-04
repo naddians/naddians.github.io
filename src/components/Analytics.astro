@@ -16,12 +16,27 @@ import { UMAMI_WEBSITE_ID } from '../data/site';
     считаются отдельным событием.
   - `data-performance` — заодно мерить скорость у живых посетителей: когда
     появился главный кадр, прыгала ли вёрстка.
+  - `data-before-send` — заходы из Telegram (F1_P109). Telegram открывает
+    ссылки без реферера, и Umami записывал их как прямые: метка
+    `utm_source=tg` была видна только в отчёте UTM. Если реферера нет,
+    а в адресе стоит метка Telegram, источником пишется t.me — тогда
+    заход виден в «Источниках» на общем дашборде.
 */}
+<script is:inline>
+  window.umamiBeforeSend = function (type, payload) {
+    if (!payload.referrer) {
+      var source = new URLSearchParams(location.search).get('utm_source');
+      if (source && /^(tg|telegram)$/i.test(source)) payload.referrer = 'https://t.me/';
+    }
+    return payload;
+  };
+</script>
 <script
   is:inline
   defer
   src={`${import.meta.env.BASE_URL}umami.js`}
   data-website-id={UMAMI_WEBSITE_ID}
+  data-before-send="umamiBeforeSend"
   data-domains="naddians.photo"
   data-exclude-hash="true"
   data-performance="true"
