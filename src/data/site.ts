@@ -107,6 +107,16 @@ export const FREE_ARCHIVE: readonly {
   photo: string;
 }[] = [
   {
+    // Благотворительный сбор для семей из Барича, 20.12.2026 (F1_P110).
+    // Название трассы — как в Google Maps, так дала заказчица.
+    series: 'Motocross',
+    round: 'Charity Training for Barič',
+    venue: 'MOTO CROSS staza Bukovik',
+    year: 2026,
+    drive: 'https://drive.google.com/drive/folders/1QqqO3OmRIqsx2V_PGsPOOJoFq4PUcM6j?usp=sharing',
+    photo: 'archive/motocross-bukovik.jpg',
+  },
+  {
     // Srpski sportski karting savez — заказчица попросила писать коротко, SSKS.
     // Кадров серии на сайте нет: миниатюра лежит отдельно, в src/photos/archive/.
     series: 'SSKS',
