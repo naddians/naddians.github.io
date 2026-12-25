@@ -210,9 +210,22 @@ test('прокрутка: 25, 50, 75 и 100 % — у каждой страниц
 });
 
 test('прокрутка: прыжок по ссылке на серию — не прокрутка', async ({ page }) => {
+  const scrolls = async () =>
+    (await events(page)).map(([name]) => name).filter((n) => n.startsWith('Прокрутка'));
+
+  // Пришли по готовой ссылке на серию: страница сама уехала вниз.
   await page.goto('/beyond/#drift');
   await ready(page);
-  await page.locator('.series-nav a[href="#porsche"]').click();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(1000);
   await page.waitForTimeout(500);
-  expect((await events(page)).map(([name]) => name).filter((n) => n.startsWith('Прокрутка'))).toEqual([]);
+  expect(await scrolls()).toEqual([]);
+
+  // Нажали в оглавлении. Открываем страницу с начала: после прыжка вниз
+  // оглавление спрятано под шапкой, и нажать на него нельзя (F1_P108).
+  await page.goto('/beyond/');
+  await ready(page);
+  await page.locator('.series-nav a[href="#drift"]').click();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(1000);
+  await page.waitForTimeout(500);
+  expect(await scrolls()).toEqual([]);
 });

@@ -237,7 +237,7 @@ export const BEYOND_SERIES = [
   { slug: 'rotax-mini', title: 'SSKS Rotax Mini' },
   { slug: 'rotax-micro', title: 'SSKS Rotax Micro' },
   { slug: 'drift', title: 'Serbian Drift Championship' },
-  // Плитка на главной — полосой 2:1 во всю ширину (выбор заказчицы 2026-12-25),
+  // Плитка на главной — полосой 2:1, шире остальных (выбор заказчицы 2026-12-25),
   // а кадр вертикальный: 33% оставляет в полосе шлем, при середине его срезало.
   // `wide` — для npm run photos: файл хранится крупнее, как обложки разделов.
   {
