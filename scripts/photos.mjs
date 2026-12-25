@@ -93,13 +93,15 @@ const SITE_FILE = path.join(ROOT, 'src', 'data', 'site.ts');
  * Читает список обложек прямо из site.ts, чтобы он не разъезжался с сайтом.
  * Списка два: COVERS (карточка на главной, шапка, превью ссылки) и HEADERS —
  * кадры, которые стоят только в шапке раздела. Запас по ширине нужен обоим:
- * во всю ширину экрана растягиваются и те, и другие.
+ * во всю ширину экрана растягиваются и те, и другие. Туда же — плитка серии
+ * на всю ширину главной (`wide: true` в BEYOND_SERIES).
  */
 async function readCovers() {
   const site = await readFile(SITE_FILE, 'utf8');
   const blocks = [
     site.match(/COVERS[^=]*=\s*{([^}]*)}/),
     site.match(/HEADERS[^=]*=\s*{([\s\S]*?)\n};/),
+    ...[...site.matchAll(/{([^{}]*\bwide:\s*true[^{}]*)}/g)],
   ];
   const covers = new Set(
     blocks.flatMap((block) =>

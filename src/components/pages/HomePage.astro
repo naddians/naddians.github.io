@@ -70,6 +70,12 @@ const series = groupsIn('beyond')
   // заказчицы 2026-10-28); на самой странице Beyond порядок прежний.
   .reverse();
 
+// Плитки серий стоят по три в ряд, на телефоне по две. Когда серий семь (или
+// 13), последняя осталась бы одна рядом с пустым местом — тогда первая плитка
+// идёт полосой во всю ширину, а остальные делятся на ряды без остатка.
+// Добавят восьмую серию — полоса сама вернётся в обычную плитку.
+const wideFirst = series.length % 6 === 1;
+
 /**
  * Авторство кадров главной (F1_P25) — тем же способом, что в PhotoGrid.astro
  * и SectionHero.astro: в самих файлах его нет, Astro срезает метаданные при
@@ -221,14 +227,18 @@ const imageLd = {
       <>
         <h2 class="section__title section__title--next">{dict.nav.beyond}</h2>
         <div class="cards cards--series">
-          {series.map(({ slug, title, cover, focus }) => (
-            <a class="card card--series" href={`${getRelativeLocaleUrl(locale, 'beyond')}#${slug}`}>
+          {series.map(({ slug, title, cover, focus }, index) => (
+            <a class:list={['card', 'card--series', wideFirst && index === 0 && 'card--wide']} href={`${getRelativeLocaleUrl(locale, 'beyond')}#${slug}`}>
               <Picture
                 src={cover}
                 alt=""
                 formats={['avif', 'webp']}
-                widths={[400, 800, 1600].filter((w) => w <= cover.width)}
-                sizes="(min-width: 700px) 33vw, 50vw"
+                widths={
+                  wideFirst && index === 0
+                    ? [...[400, 800, 1600, 2400].filter((w) => w < cover.width), Math.min(cover.width, 3000)]
+                    : [400, 800, 1600].filter((w) => w <= cover.width)
+                }
+                sizes={wideFirst && index === 0 ? '100vw' : '(min-width: 700px) 33vw, 50vw'}
                 loading="lazy"
                 decoding="async"
                 pictureAttributes={{ class: 'card__media' }}
